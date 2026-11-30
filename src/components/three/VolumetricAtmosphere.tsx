@@ -41,35 +41,35 @@ export function VolumetricAtmosphere({
   const glowTexture = useMemo(() => createGlowParticleTexture(), []);
   const lightConeTexture = useMemo(() => createLightConeTexture(), []);
 
-  // Multi-depth translucent mist/cloud ribbons moving at staggered parallax speeds
+  // 18 calm, spacious volumetric mist/cloud ribbons across depth
   const mistPlanes: MistPlaneConfig[] = useMemo(() => {
-    const colors = ["#164E63", "#0E7490", "#065F46", "#1E293B", "#92400E"];
+    const colors = ["#164E63", "#0E7490", "#065F46", "#1E293B", "#78350F"];
     const configs: MistPlaneConfig[] = [];
-    for (let i = 0; i < 34; i++) {
-      const t = i / 33;
+    for (let i = 0; i < 18; i++) {
+      const t = i / 17;
       const seedA = Math.abs(Math.sin(i * 19.31 + 1.7) * 43758.54) % 1;
       const seedB = Math.abs(Math.cos(i * 37.91 + 2.3) * 19341.12) % 1;
       const seedC = Math.abs(Math.sin(i * 73.13 + 0.9) * 31921.67) % 1;
 
-      const z = 2.2 - t * 46.5;
-      const spreadX = i < 8 ? 4.4 : 6.8;
-      const spreadY = i < 8 ? 2.6 : 3.8;
+      const z = 1.5 - t * 44.5;
+      const spreadX = i < 4 ? 4.6 : 6.4;
+      const spreadY = i < 4 ? 2.4 : 3.4;
 
       const sideSign = i % 2 === 0 ? 1 : -1;
-      const x = sideSign * (1.05 + seedA * spreadX);
-      const y = (seedB - 0.5) * spreadY * 2;
+      const x = sideSign * (1.45 + seedA * spreadX);
+      const y = (seedB - 0.5) * spreadY * 1.8;
 
       configs.push({
         x,
         y,
         z,
-        scaleX: 4.8 + seedC * 5.6,
-        scaleY: 2.9 + seedA * 3.2,
+        scaleX: 5.8 + seedC * 4.8,
+        scaleY: 3.4 + seedA * 2.8,
         color: colors[i % colors.length],
-        opacity: 0.14 + (i % 4) * 0.045,
-        speedX: 0.12 + (i % 5) * 0.04,
-        speedY: 0.09 + (i % 3) * 0.03,
-        speedRot: (seedC - 0.5) * 0.04,
+        opacity: 0.11 + (i % 3) * 0.035,
+        speedX: 0.08 + (i % 4) * 0.025,
+        speedY: 0.06 + (i % 3) * 0.02,
+        speedRot: (seedC - 0.5) * 0.02,
         phase: i * 0.9,
       });
     }
@@ -94,14 +94,14 @@ export function VolumetricAtmosphere({
     [mistPlanes, mistTexture]
   );
 
-  // Subtle volumetric light cones radiating across the book & Z-corridor
-  const coneGeo = useMemo(() => new THREE.ConeGeometry(2.6, 8.5, 24, 1, true), []);
+  // Subtle volumetric light cones
+  const coneGeo = useMemo(() => new THREE.ConeGeometry(2.8, 9.0, 20, 1, true), []);
   const coneSpecs = useMemo(
     () => [
-      { pos: [1.2, 3.8, 0.2] as [number, number, number], rot: [0, 0, -0.22] as [number, number, number], color: "#22D3EE", opacity: 0.13 },
-      { pos: [-2.4, 4.0, -12.5] as [number, number, number], rot: [0.08, 0, 0.28] as [number, number, number], color: "#10B981", opacity: 0.12 },
-      { pos: [2.4, 4.2, -23.5] as [number, number, number], rot: [-0.05, 0, -0.25] as [number, number, number], color: "#F59E0B", opacity: 0.11 },
-      { pos: [0.0, 4.4, -38.5] as [number, number, number], rot: [0.05, 0, 0] as [number, number, number], color: "#22D3EE", opacity: 0.15 },
+      { pos: [1.4, 4.0, 0.2] as [number, number, number], rot: [0, 0, -0.2] as [number, number, number], color: "#22D3EE", opacity: 0.10 },
+      { pos: [-2.4, 4.2, -14.0] as [number, number, number], rot: [0.06, 0, 0.24] as [number, number, number], color: "#10B981", opacity: 0.09 },
+      { pos: [2.2, 4.2, -25.0] as [number, number, number], rot: [-0.04, 0, -0.22] as [number, number, number], color: "#F59E0B", opacity: 0.09 },
+      { pos: [0.0, 4.5, -38.5] as [number, number, number], rot: [0.04, 0, 0] as [number, number, number], color: "#22D3EE", opacity: 0.12 },
     ],
     []
   );
@@ -122,7 +122,7 @@ export function VolumetricAtmosphere({
     [coneSpecs, lightConeTexture]
   );
 
-  // Layer 1: Fine crisp cyan, emerald & amber vector motes
+  // Balanced, uncluttered glowing depth motes & subtle halos
   const { particleGeo, particleMat, haloGeo, haloMat } = useMemo(() => {
     const cyan = new THREE.Color("#22D3EE");
     const emerald = new THREE.Color("#10B981");
@@ -137,7 +137,7 @@ export function VolumetricAtmosphere({
         const s2 = Math.abs(Math.sin(i * 78.233 + count) * 29431.231) % 1;
         const s3 = Math.abs(Math.cos(i * 45.164 + count) * 19453.812) % 1;
 
-        positions[i * 3] = (s1 - 0.5) * 21;
+        positions[i * 3] = (s1 - 0.5) * 22;
         positions[i * 3 + 1] = (s2 - 0.5) * 12;
         positions[i * 3 + 2] = 4.5 - s3 * 52;
 
@@ -163,8 +163,8 @@ export function VolumetricAtmosphere({
       return { geo, mat };
     };
 
-    const fine = buildCloud(1050, 0.13, 0.85);
-    const halos = buildCloud(190, 0.36, 0.28);
+    const fine = buildCloud(560, 0.11, 0.72);
+    const halos = buildCloud(90, 0.32, 0.20);
 
     return {
       particleGeo: fine.geo,
@@ -212,32 +212,29 @@ export function VolumetricAtmosphere({
       for (let i = 0; i < children.length; i++) {
         const mesh = children[i] as THREE.Mesh;
         const cfg = mistPlanes[i];
-        mesh.position.x = cfg.x + Math.sin(t * cfg.speedX + cfg.phase) * 0.58;
-        mesh.position.y = cfg.y + Math.cos(t * cfg.speedY + cfg.phase) * 0.26;
+        mesh.position.x = cfg.x + Math.sin(t * cfg.speedX + cfg.phase) * 0.42;
+        mesh.position.y = cfg.y + Math.cos(t * cfg.speedY + cfg.phase) * 0.18;
         mesh.rotation.z += cfg.speedRot * delta;
       }
     }
 
     if (conesGroupRef.current) {
       conesGroupRef.current.children.forEach((cone, idx) => {
-        cone.rotation.z = coneSpecs[idx].rot[2] + Math.sin(t * 0.22 + idx) * 0.04;
+        cone.rotation.z = coneSpecs[idx].rot[2] + Math.sin(t * 0.18 + idx) * 0.03;
       });
     }
 
     if (particlesRef.current) {
-      particlesRef.current.rotation.z = t * 0.012 + progress * 0.20;
-      particlesRef.current.position.y = Math.sin(t * 0.16) * 0.18;
+      particlesRef.current.rotation.z = t * 0.008 + progress * 0.14;
     }
 
     if (haloParticlesRef.current) {
-      haloParticlesRef.current.rotation.z = -t * 0.008 - progress * 0.12;
-      haloParticlesRef.current.position.x = Math.cos(t * 0.11) * 0.25;
+      haloParticlesRef.current.rotation.z = -t * 0.005 - progress * 0.08;
     }
   });
 
   return (
     <group>
-      {/* Subtle Volumetric Light Cones */}
       <group ref={conesGroupRef}>
         {coneSpecs.map((spec, idx) => (
           <mesh
@@ -250,7 +247,6 @@ export function VolumetricAtmosphere({
         ))}
       </group>
 
-      {/* Staggered Multi-Depth Mist / Cloud Ribbons */}
       <group ref={mistGroupRef}>
         {mistPlanes.map((cfg, idx) => (
           <mesh
@@ -263,10 +259,7 @@ export function VolumetricAtmosphere({
         ))}
       </group>
 
-      {/* Fine Bioluminescent Depth Particles */}
       <points ref={particlesRef} geometry={particleGeo} material={particleMat} />
-
-      {/* Soft Parallax Depth Halo Orbs */}
       <points ref={haloParticlesRef} geometry={haloGeo} material={haloMat} />
     </group>
   );

@@ -32,12 +32,10 @@ export function Navbar() {
       const custom = e as CustomEvent<{ progress: number; stage: ActStage }>;
       const p = custom.detail?.progress ?? 0;
       const stage = custom.detail?.stage ?? "home";
-      const navHighlight: ActStage =
-        stage === "opening" ? "works" : stage === "diving" ? "expertise" : stage;
       if (progressBarRef.current) {
         progressBarRef.current.style.transform = `scaleX(${Math.max(0.02, Math.min(1, p))})`;
       }
-      setActiveAct((prev) => (prev === navHighlight ? prev : navHighlight));
+      setActiveAct((prev) => (prev === stage ? prev : stage));
     };
 
     window.addEventListener("portfolio:scroll-progress", handleProgress);

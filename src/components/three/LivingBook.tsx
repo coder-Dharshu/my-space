@@ -88,13 +88,13 @@ export function LivingBook({
   const leftPageGeo = useMemo(() => createCurvedPageGeometry(PAGE_W, PAGE_H, -0.095), []);
 
   const turn1Geo = useMemo(() => {
-    const geo = new THREE.PlaneGeometry(PAGE_W, PAGE_H, 24, 8);
+    const geo = new THREE.PlaneGeometry(PAGE_W, PAGE_H, 14, 4);
     geo.translate(PAGE_W / 2, 0, 0);
     return geo;
   }, []);
 
   const turn2Geo = useMemo(() => {
-    const geo = new THREE.PlaneGeometry(PAGE_W, PAGE_H, 24, 8);
+    const geo = new THREE.PlaneGeometry(PAGE_W, PAGE_H, 14, 4);
     geo.translate(PAGE_W / 2, 0, 0);
     return geo;
   }, []);
@@ -232,6 +232,7 @@ export function LivingBook({
   ]);
 
   const dampedProgressRef = useRef(0);
+  const introProgressRef = useRef(reducedMotion ? 1 : 0);
 
   const deformTurningPage = (geo: THREE.PlaneGeometry, progress: number, amplitude: number) => {
     const curl = Math.sin(progress * Math.PI) * amplitude;
@@ -242,7 +243,6 @@ export function LivingBook({
       pos.setZ(i, Math.sin(u * Math.PI) * curl);
     }
     pos.needsUpdate = true;
-    geo.computeVertexNormals();
   };
 
   useFrame((state, delta) => {
@@ -252,33 +252,41 @@ export function LivingBook({
     dampedProgressRef.current = THREE.MathUtils.damp(
       dampedProgressRef.current,
       rawProgress,
-      6.5,
+      4.5,
+      dt
+    );
+    introProgressRef.current = THREE.MathUtils.damp(
+      introProgressRef.current,
+      1,
+      3.2,
       dt
     );
     const p = dampedProgressRef.current;
+    const intro = introProgressRef.current;
 
-    const openT = smoothstep(0.15, 0.39, p);
+    const openT = smoothstep(0.15, 0.38, p);
     const diveT = smoothstep(0.50, 0.72, p);
 
-    // 1. Floating bob & responsive mouse tilt on book root
+    // 1. Floating bob, smooth entry glide & responsive mouse tilt on book root
     if (bookRootRef.current) {
-      const floatAmt = reducedMotion ? 0 : (1 - diveT) * 0.065;
-      bookRootRef.current.position.y = Math.sin(t * 1.1) * floatAmt;
+      const floatAmt = reducedMotion ? 0 : (1 - diveT) * 0.055;
+      bookRootRef.current.position.y = Math.sin(t * 1.05) * floatAmt;
+      bookRootRef.current.position.z = (1 - intro) * -1.4;
 
-      const hoverBoost = 1 + hoverStateRef.current * 0.4;
-      const tiltStrength = reducedMotion ? 0 : (1 - diveT * 0.85) * 0.14 * hoverBoost;
-      const targetRotX = -pointerRef.current.y * tiltStrength * 0.6;
-      const targetRotY = pointerRef.current.x * tiltStrength;
+      const hoverBoost = 1 + hoverStateRef.current * 0.35;
+      const tiltStrength = reducedMotion ? 0 : (1 - diveT * 0.85) * 0.12 * hoverBoost;
+      const targetRotX = -pointerRef.current.y * tiltStrength * 0.55;
+      const targetRotY = pointerRef.current.x * tiltStrength + (1 - intro) * -0.45;
       bookRootRef.current.rotation.x = THREE.MathUtils.damp(
         bookRootRef.current.rotation.x,
         targetRotX,
-        5,
+        4.5,
         dt
       );
       bookRootRef.current.rotation.y = THREE.MathUtils.damp(
         bookRootRef.current.rotation.y,
         targetRotY,
-        5,
+        4.5,
         dt
       );
     }

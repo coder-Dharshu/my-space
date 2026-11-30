@@ -41,7 +41,7 @@ function CameraAndLightsRig({
     dampedScrollRef.current = THREE.MathUtils.damp(
       dampedScrollRef.current,
       raw,
-      5.5,
+      4.5,
       dt
     );
     const p = dampedScrollRef.current;
@@ -59,9 +59,8 @@ function CameraAndLightsRig({
     targetZ = THREE.MathUtils.lerp(targetZ, zCorridorEnd, diveT);
 
     // Smooth sinusoidal S-curve camera weave inside Act III spatial corridor
-    // Resolves back to 0 at diveT = 0 and diveT = 1 for clean centering at start & finale!
-    const weaveAmpX = reducedMotion ? 0 : isMobile ? 0.32 : 0.88;
-    const weaveAmpY = reducedMotion ? 0 : 0.24;
+    const weaveAmpX = reducedMotion ? 0 : isMobile ? 0.24 : 0.45;
+    const weaveAmpY = reducedMotion ? 0 : 0.14;
     const weaveX = Math.sin(diveT * Math.PI * 2.0) * weaveAmpX;
     const weaveY = Math.sin(diveT * Math.PI * 3.0) * weaveAmpY;
 

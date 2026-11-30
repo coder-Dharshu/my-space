@@ -5,8 +5,8 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion, AnimatePresence } from "framer-motion";
 import { ProjectInspectorModal } from "./ProjectInspectorModal";
+import { cn } from "@/lib/utils";
 
 const PortfolioSceneCanvas = dynamic(
   () =>
@@ -50,15 +50,13 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-export type ActStage = "home" | "opening" | "works" | "diving" | "expertise" | "about" | "contact";
+export type ActStage = "home" | "works" | "expertise" | "about" | "contact";
 
 function getStageFromProgress(p: number): ActStage {
-  if (p < 0.21) return "home";
-  if (p < 0.33) return "opening";
-  if (p < 0.54) return "works";
-  if (p < 0.59) return "diving";
-  if (p < 0.73) return "expertise";
-  if (p < 0.87) return "about";
+  if (p < 0.24) return "home";
+  if (p < 0.56) return "works";
+  if (p < 0.74) return "expertise";
+  if (p < 0.88) return "about";
   return "contact";
 }
 
@@ -66,6 +64,7 @@ export function ThreeActExperience() {
   const runwayRef = useRef<HTMLDivElement>(null);
   const scrollProgressRef = useRef<number>(0);
   const pointerRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+  const scrollTweenRef = useRef<gsap.core.Tween | null>(null);
 
   const [activeStage, setActiveStage] = useState<ActStage>("home");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -77,18 +76,39 @@ export function ThreeActExperience() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // Scroll cleanly to a target progress (0..1) on the runway
-  const scrollToProgress = useCallback((targetProgress: number) => {
-    const el = runwayRef.current;
-    if (!el) return;
-    const maxScroll = el.offsetHeight - window.innerHeight;
-    if (maxScroll <= 0) return;
-    const targetY = el.offsetTop + maxScroll * Math.max(0, Math.min(1, targetProgress));
-    window.scrollTo({
-      top: targetY,
-      behavior: reducedMotion ? "auto" : "smooth",
-    });
-  }, [reducedMotion]);
+  // Smooth GSAP scroll glide to target progress (0..1) so book opening & dives play smoothly
+  const scrollToProgress = useCallback(
+    (targetProgress: number) => {
+      const el = runwayRef.current;
+      if (!el) return;
+      const maxScroll = el.offsetHeight - window.innerHeight;
+      if (maxScroll <= 0) return;
+      const targetY = el.offsetTop + maxScroll * Math.max(0, Math.min(1, targetProgress));
+
+      if (scrollTweenRef.current) {
+        scrollTweenRef.current.kill();
+      }
+
+      if (reducedMotion) {
+        window.scrollTo(0, targetY);
+        return;
+      }
+
+      const proxy = { y: window.scrollY };
+      scrollTweenRef.current = gsap.to(proxy, {
+        y: targetY,
+        duration: 1.05,
+        ease: "power2.inOut",
+        onUpdate: () => {
+          window.scrollTo(0, proxy.y);
+        },
+        onComplete: () => {
+          scrollTweenRef.current = null;
+        },
+      });
+    },
+    [reducedMotion]
+  );
 
   // Honor prefers-reduced-motion
   useEffect(() => {
@@ -111,7 +131,7 @@ export function ThreeActExperience() {
     return () => window.removeEventListener("pointermove", handlePointerMove);
   }, []);
 
-  // GSAP ScrollTrigger unified timeline driver
+  // GSAP ScrollTrigger unified timeline driver (scrub: true -> single smooth damp in R3F!)
   useEffect(() => {
     const el = runwayRef.current;
     if (!el) return;
@@ -120,12 +140,12 @@ export function ThreeActExperience() {
       trigger: el,
       start: "top top",
       end: "bottom bottom",
-      scrub: 0.35,
+      scrub: true,
       onUpdate: (self) => {
         const p = self.progress;
         scrollProgressRef.current = p;
 
-        // Broadcast raw progress to HUD (e.g. Navbar progress bar) without React re-renders
+        // Broadcast raw progress to HUD (Navbar progress bar) without React re-renders
         window.dispatchEvent(
           new CustomEvent("portfolio:scroll-progress", {
             detail: { progress: p, stage: getStageFromProgress(p) },
@@ -136,6 +156,16 @@ export function ThreeActExperience() {
         setActiveStage((prev) => (prev === nextStage ? prev : nextStage));
       },
     });
+
+    // Kill smooth scroll tween immediately if user grabs wheel/touch
+    const cancelTweenOnInput = () => {
+      if (scrollTweenRef.current) {
+        scrollTweenRef.current.kill();
+        scrollTweenRef.current = null;
+      }
+    };
+    window.addEventListener("wheel", cancelTweenOnInput, { passive: true });
+    window.addEventListener("touchstart", cancelTweenOnInput, { passive: true });
 
     // Listen for navigation requests from Navbar
     const handleNavRequest = (e: Event) => {
@@ -155,6 +185,9 @@ export function ThreeActExperience() {
 
     return () => {
       trigger.kill();
+      cancelTweenOnInput();
+      window.removeEventListener("wheel", cancelTweenOnInput);
+      window.removeEventListener("touchstart", cancelTweenOnInput);
       window.removeEventListener("portfolio:scroll-to-progress", handleNavRequest);
     };
   }, [scrollToProgress]);
@@ -227,22 +260,22 @@ export function ThreeActExperience() {
       <div id="act-about" className="absolute top-[80%] left-0 w-px h-px" />
       <div id="act-contact" className="absolute top-[95%] left-0 w-px h-px" />
 
-      {/* Fixed Interactive Viewport Stage */}
+      {/* Fixed Interactive Viewport Stage — zero-blank crossfade layers */}
       <div className="fixed inset-0 z-10 pointer-events-none flex items-center justify-center px-4 sm:px-8 pt-16 pb-6">
-        <div className="w-full max-w-[1360px] mx-auto relative">
-          <AnimatePresence mode="wait">
-            {/* ─────────────────────────────────────────────────────────────────
-                ACT I — THE CLOSED 3D BOOK (0%–23% Scroll | Entry & Identity)
-            ───────────────────────────────────────────────────────────────── */}
-            {activeStage === "home" && (
-              <motion.section
-                key="act-home"
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
-              >
+        <div className="w-full max-w-[1360px] mx-auto relative min-h-[78vh]">
+          {/* ─────────────────────────────────────────────────────────────────
+              ACT I — THE CLOSED 3D BOOK (0%–24% Scroll | Entry & Identity)
+          ───────────────────────────────────────────────────────────────── */}
+          <section
+            aria-hidden={activeStage !== "home"}
+            className={cn(
+              "absolute inset-0 flex items-center transition-[opacity,transform,visibility] duration-300 ease-out",
+              activeStage === "home"
+                ? "opacity-100 translate-y-0 pointer-events-auto visible z-20"
+                : "opacity-0 -translate-y-4 pointer-events-none invisible z-0"
+            )}
+          >
+            <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 {/* Left Identity & About HUD */}
                 <div className="lg:col-span-6 pointer-events-auto space-y-5 glass-monolith rounded-xl p-6 sm:p-8 max-h-[calc(100vh-6.5rem)] overflow-y-auto lg:overflow-visible">
                   {/* Status & Location Pill */}
@@ -331,42 +364,22 @@ export function ThreeActExperience() {
                     <span>Click Cover to Open Spread</span>
                   </button>
                 </div>
-              </motion.section>
-            )}
+            </div>
+          </section>
 
-            {/* Minimal Floating Cue During Pure 3D Transitions ("opening" / "diving") */}
-            {(activeStage === "opening" || activeStage === "diving") && (
-              <motion.div
-                key={`act-${activeStage}`}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.3 }}
-                className="flex justify-center items-end min-h-[72vh]"
-              >
-                <div className="glass-hud px-4 py-2 rounded-full font-mono text-xs text-[#CBD5E1] flex items-center gap-2.5">
-                  <span className="w-2 h-2 rounded-full bg-[#22D3EE] animate-pulse" />
-                  <span>
-                    {activeStage === "opening"
-                      ? "Opening Living Codex Spread · Selected Works"
-                      : "Diving Inside the Spatial AI Corridor"}
-                  </span>
-                </div>
-              </motion.div>
+          {/* ─────────────────────────────────────────────────────────────────
+              ACT II — OPEN TWO-PAGE SPREAD: SELECTED WORKS (24%–56% Scroll)
+          ───────────────────────────────────────────────────────────────── */}
+          <section
+            aria-hidden={activeStage !== "works"}
+            className={cn(
+              "absolute inset-0 flex items-center justify-center transition-[opacity,transform,visibility] duration-300 ease-out",
+              activeStage === "works"
+                ? "opacity-100 scale-100 translate-y-0 pointer-events-auto visible z-20"
+                : "opacity-0 scale-[0.97] translate-y-3 pointer-events-none invisible z-0"
             )}
-
-            {/* ─────────────────────────────────────────────────────────────────
-                ACT II — OPEN TWO-PAGE SPREAD: SELECTED WORKS (23%–54% Scroll)
-            ───────────────────────────────────────────────────────────────── */}
-            {activeStage === "works" && (
-              <motion.section
-                key="act-works"
-                initial={{ opacity: 0, scale: 0.96, y: 16 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 1.04, y: -16 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="pointer-events-auto max-w-[1160px] mx-auto max-h-[calc(100vh-6rem)] overflow-y-auto lg:overflow-visible"
-              >
+          >
+            <div className="w-full max-w-[1160px] mx-auto max-h-[calc(100vh-6rem)] overflow-y-auto lg:overflow-visible">
                 {/* Open Ivory Two-Page Spread Overlay */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-0 rounded-xl overflow-hidden shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] border border-[#F59E0B]/40">
                   {/* LEFT PAGE — SELECTED WORK 01 */}
@@ -591,21 +604,22 @@ export function ThreeActExperience() {
                     </div>
                   </div>
                 </div>
-              </motion.section>
-            )}
+            </div>
+          </section>
 
-            {/* ─────────────────────────────────────────────────────────────────
-                ACT III-A — INSIDE THE 3D WORLD: EXPERTISE MONOLITHS (54%–72%)
-            ───────────────────────────────────────────────────────────────── */}
-            {activeStage === "expertise" && (
-              <motion.section
-                key="act-expertise"
-                initial={{ opacity: 0, scale: 0.92, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 1.06, y: -20 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="pointer-events-auto space-y-6 max-h-[calc(100vh-6rem)] overflow-y-auto lg:overflow-visible"
-              >
+          {/* ─────────────────────────────────────────────────────────────────
+              ACT III-A — INSIDE THE 3D WORLD: EXPERTISE MONOLITHS (56%–74%)
+          ───────────────────────────────────────────────────────────────── */}
+          <section
+            aria-hidden={activeStage !== "expertise"}
+            className={cn(
+              "absolute inset-0 flex items-center justify-center transition-[opacity,transform,visibility] duration-300 ease-out",
+              activeStage === "expertise"
+                ? "opacity-100 scale-100 translate-y-0 pointer-events-auto visible z-20"
+                : "opacity-0 scale-[0.97] translate-y-3 pointer-events-none invisible z-0"
+            )}
+          >
+            <div className="w-full space-y-6 max-h-[calc(100vh-6rem)] overflow-y-auto lg:overflow-visible">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[rgba(34,211,238,0.2)] pb-4">
                   <div>
                     <span className="font-mono text-xs text-[#22D3EE] uppercase tracking-widest block mb-1">
@@ -684,21 +698,22 @@ export function ThreeActExperience() {
                     <ArrowDown className="w-3.5 h-3.5 text-[#22D3EE]" />
                   </button>
                 </div>
-              </motion.section>
-            )}
+            </div>
+          </section>
 
-            {/* ─────────────────────────────────────────────────────────────────
-                ACT III-B — DEEPER INSIDE: ABOUT, EXPERIENCE & LAB BENCHMARKS (72%–87%)
-            ───────────────────────────────────────────────────────────────── */}
-            {activeStage === "about" && (
-              <motion.section
-                key="act-about"
-                initial={{ opacity: 0, scale: 0.92, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 1.06, y: -20 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="pointer-events-auto space-y-6 max-h-[calc(100vh-6rem)] overflow-y-auto lg:overflow-visible"
-              >
+          {/* ─────────────────────────────────────────────────────────────────
+              ACT III-B — DEEPER INSIDE: ABOUT & CREDENTIALS (74%–88%)
+          ───────────────────────────────────────────────────────────────── */}
+          <section
+            aria-hidden={activeStage !== "about"}
+            className={cn(
+              "absolute inset-0 flex items-center justify-center transition-[opacity,transform,visibility] duration-300 ease-out",
+              activeStage === "about"
+                ? "opacity-100 scale-100 translate-y-0 pointer-events-auto visible z-20"
+                : "opacity-0 scale-[0.97] translate-y-3 pointer-events-none invisible z-0"
+            )}
+          >
+            <div className="w-full space-y-6 max-h-[calc(100vh-6rem)] overflow-y-auto lg:overflow-visible">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[rgba(34,211,238,0.2)] pb-4">
                   <div>
                     <span className="font-mono text-xs text-[#10B981] uppercase tracking-widest block mb-1">
@@ -835,21 +850,22 @@ export function ThreeActExperience() {
                     </div>
                   </div>
                 </div>
-              </motion.section>
-            )}
+            </div>
+          </section>
 
-            {/* ─────────────────────────────────────────────────────────────────
-                ACT III-C — FOCAL FINALE: CONTACT & HIRE ME (87%–100% Scroll)
-            ───────────────────────────────────────────────────────────────── */}
-            {activeStage === "contact" && (
-              <motion.section
-                key="act-contact"
-                initial={{ opacity: 0, scale: 0.94, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 1.04, y: -20 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="pointer-events-auto max-w-[1060px] mx-auto max-h-[calc(100vh-5.5rem)] overflow-y-auto lg:overflow-visible"
-              >
+          {/* ─────────────────────────────────────────────────────────────────
+              ACT III-C — FOCAL FINALE: CONTACT & HIRE ME (88%–100% Scroll)
+          ───────────────────────────────────────────────────────────────── */}
+          <section
+            aria-hidden={activeStage !== "contact"}
+            className={cn(
+              "absolute inset-0 flex items-center justify-center transition-[opacity,transform,visibility] duration-300 ease-out",
+              activeStage === "contact"
+                ? "opacity-100 scale-100 translate-y-0 pointer-events-auto visible z-20"
+                : "opacity-0 scale-[0.97] translate-y-3 pointer-events-none invisible z-0"
+            )}
+          >
+            <div className="w-full max-w-[1060px] mx-auto max-h-[calc(100vh-5.5rem)] overflow-y-auto lg:overflow-visible">
                 <div className="glass-monolith rounded-2xl p-6 sm:p-10 space-y-6 border border-[#22D3EE]/30 shadow-[0_0_60px_rgba(34,211,238,0.14)]">
                   {/* Top Header */}
                   <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[rgba(245,240,230,0.1)] pb-5">
@@ -1034,9 +1050,8 @@ export function ThreeActExperience() {
                     </div>
                   </div>
                 </div>
-              </motion.section>
-            )}
-          </AnimatePresence>
+            </div>
+          </section>
         </div>
       </div>
 
