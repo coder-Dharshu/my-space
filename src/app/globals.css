@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #060913;
+  --bg-secondary: #0D1528;
+  --bg-elevated: #131F3A;
+  --bg-ivory: #F5F0E6;
+
+  --text-primary: #F5F0E6;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-ink: #0F172A;
+
+  --accent-cyan: #22D3EE;
+  --accent-emerald: #10B981;
+  --accent-amber: #F59E0B;
+
+  --border-subtle: rgba(34, 211, 238, 0.16);
+  --border-hover: rgba(34, 211, 238, 0.42);
+
+  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #060913;
+  color: #F5F0E6;
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #060913;
+  color: #F5F0E6;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background-color: rgba(34, 211, 238, 0.3);
+  color: #F5F0E6;
+}
+
+/* Custom sleek midnight scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060913;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.55);
+}
+
+/* Subtle paper grain & spatial backdrop helpers */
+.bg-ivory-paper {
+  background-color: #F5F0E6;
+  background-image:
+    radial-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 0),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(235, 226, 208, 0.5) 100%);
+  background-size: 20px 20px, 100% 100%;
+}
+
+.glass-hud {
+  background: rgba(6, 9, 19, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(34, 211, 238, 0.16);
+}
+
+.glass-monolith {
+  background: linear-gradient(160deg, rgba(13, 21, 40, 0.88) 0%, rgba(6, 9, 19, 0.92) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(245, 240, 230, 0.08);
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid #22D3EE;
+  outline-offset: 3px;
+}
+
+.font-tech {
+  font-family: var(--font-mono);
+}
