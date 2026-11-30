@@ -65,6 +65,31 @@ export function ThreeActExperience() {
   const scrollProgressRef = useRef<number>(0);
   const pointerRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const scrollTweenRef = useRef<gsap.core.Tween | null>(null);
+  const lastTouchYRef = useRef<number | null>(null);
+
+  // Chain mobile touch scroll from fixed card containers to the window scroll runway
+  // so users never get stuck inside Works/Expertise/About when swiping past the card bounds.
+  const handleCardTouchStart = useCallback((e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length > 0) {
+      lastTouchYRef.current = e.touches[0].clientY;
+    }
+  }, []);
+
+  const handleCardTouchMove = useCallback((e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length === 0 || lastTouchYRef.current === null) return;
+    const el = e.currentTarget;
+    const currentY = e.touches[0].clientY;
+    const deltaY = lastTouchYRef.current - currentY;
+    lastTouchYRef.current = currentY;
+
+    const canScrollInternally = el.scrollHeight > el.clientHeight + 2;
+    const atTop = el.scrollTop <= 1;
+    const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
+
+    if (!canScrollInternally || (deltaY > 0 && atBottom) || (deltaY < 0 && atTop)) {
+      window.scrollBy(0, deltaY);
+    }
+  }, []);
 
   const [activeStage, setActiveStage] = useState<ActStage>("home");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -261,7 +286,7 @@ export function ThreeActExperience() {
       <div id="act-contact" className="absolute top-[95%] left-0 w-px h-px" />
 
       {/* Fixed Interactive Viewport Stage — zero-blank crossfade layers */}
-      <div className="fixed inset-0 z-10 pointer-events-none flex items-center justify-center px-3 sm:px-8 pt-16 pb-20 md:pb-6">
+      <div className="fixed inset-0 z-10 pointer-events-none flex items-center justify-center px-3 sm:px-8 pt-[4.5rem] pb-[5.25rem] md:pb-6">
         <div className="w-full max-w-[1360px] mx-auto relative h-full">
           {/* ─────────────────────────────────────────────────────────────────
               ACT I — THE CLOSED 3D BOOK (0%–24% Scroll | Entry & Identity)
@@ -278,7 +303,11 @@ export function ThreeActExperience() {
             <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-end lg:items-center">
               {/* Mobile: compact identity card pinned at bottom, 3D book floats above */}
               {/* Desktop: left column identity, right column open for 3D book */}
-              <div className="lg:col-span-6 pointer-events-auto space-y-2 sm:space-y-4 glass-monolith rounded-xl p-3.5 sm:p-8 max-h-[42vh] md:max-h-[48vh] lg:max-h-[calc(100vh-6.5rem)] overflow-y-auto lg:overflow-visible touch-pan-y">
+              <div
+                onTouchStart={handleCardTouchStart}
+                onTouchMove={handleCardTouchMove}
+                className="lg:col-span-6 pointer-events-auto space-y-2 sm:space-y-4 glass-monolith rounded-xl p-3.5 sm:p-8 max-h-[40vh] md:max-h-[48vh] lg:max-h-[calc(100vh-6.5rem)] overflow-y-auto lg:overflow-visible touch-pan-y overscroll-y-none"
+              >
                 {/* Status & Location Pill */}
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(34,211,238,0.16)] pb-2.5 sm:pb-3.5">
                   <div className="inline-flex items-center gap-1.5 font-mono text-xs text-[#10B981]">
@@ -377,13 +406,17 @@ export function ThreeActExperience() {
           <section
             aria-hidden={activeStage !== "works"}
             className={cn(
-              "absolute inset-0 flex items-center justify-center transition-[opacity,transform,visibility] duration-300 ease-out",
+              "absolute inset-0 flex items-start lg:items-center justify-center transition-[opacity,transform,visibility] duration-300 ease-out",
               activeStage === "works"
                 ? "opacity-100 scale-100 translate-y-0 pointer-events-auto visible z-20"
                 : "opacity-0 scale-[0.97] translate-y-3 pointer-events-none invisible z-0"
             )}
           >
-            <div className="w-full max-w-[1160px] mx-auto max-h-[calc(100vh-8.5rem)] lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y">
+            <div
+              onTouchStart={handleCardTouchStart}
+              onTouchMove={handleCardTouchMove}
+              className="w-full max-w-[1160px] mx-auto max-h-full lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y overscroll-y-none rounded-xl"
+            >
               {/* Open Ivory Two-Page Spread Overlay */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-0 rounded-xl overflow-hidden shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] border border-[#F59E0B]/40">
                 {/* LEFT PAGE — SELECTED WORK 01 */}
@@ -617,13 +650,17 @@ export function ThreeActExperience() {
           <section
             aria-hidden={activeStage !== "expertise"}
             className={cn(
-              "absolute inset-0 flex items-center justify-center transition-[opacity,transform,visibility] duration-300 ease-out",
+              "absolute inset-0 flex items-start lg:items-center justify-center transition-[opacity,transform,visibility] duration-300 ease-out",
               activeStage === "expertise"
                 ? "opacity-100 scale-100 translate-y-0 pointer-events-auto visible z-20"
                 : "opacity-0 scale-[0.97] translate-y-3 pointer-events-none invisible z-0"
             )}
           >
-            <div className="w-full space-y-6 max-h-[calc(100vh-8.5rem)] lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y">
+            <div
+              onTouchStart={handleCardTouchStart}
+              onTouchMove={handleCardTouchMove}
+              className="w-full space-y-5 sm:space-y-6 max-h-full lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y overscroll-y-none pt-1"
+            >
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[rgba(34,211,238,0.2)] pb-4">
                 <div>
                   <span className="font-mono text-xs text-[#22D3EE] uppercase tracking-widest block mb-1">
@@ -711,13 +748,17 @@ export function ThreeActExperience() {
           <section
             aria-hidden={activeStage !== "about"}
             className={cn(
-              "absolute inset-0 flex items-center justify-center transition-[opacity,transform,visibility] duration-300 ease-out",
+              "absolute inset-0 flex items-start lg:items-center justify-center transition-[opacity,transform,visibility] duration-300 ease-out",
               activeStage === "about"
                 ? "opacity-100 scale-100 translate-y-0 pointer-events-auto visible z-20"
                 : "opacity-0 scale-[0.97] translate-y-3 pointer-events-none invisible z-0"
             )}
           >
-            <div className="w-full space-y-6 max-h-[calc(100vh-8.5rem)] lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y">
+            <div
+              onTouchStart={handleCardTouchStart}
+              onTouchMove={handleCardTouchMove}
+              className="w-full space-y-5 sm:space-y-6 max-h-full lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y overscroll-y-none pt-1"
+            >
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[rgba(34,211,238,0.2)] pb-4">
                 <div>
                   <span className="font-mono text-xs text-[#10B981] uppercase tracking-widest block mb-1">
@@ -863,13 +904,17 @@ export function ThreeActExperience() {
           <section
             aria-hidden={activeStage !== "contact"}
             className={cn(
-              "absolute inset-0 flex items-center justify-center transition-[opacity,transform,visibility] duration-300 ease-out",
+              "absolute inset-0 flex items-start lg:items-center justify-center transition-[opacity,transform,visibility] duration-300 ease-out",
               activeStage === "contact"
                 ? "opacity-100 scale-100 translate-y-0 pointer-events-auto visible z-20"
                 : "opacity-0 scale-[0.97] translate-y-3 pointer-events-none invisible z-0"
             )}
           >
-            <div className="w-full max-w-[1060px] mx-auto max-h-[calc(100vh-8.5rem)] lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y">
+            <div
+              onTouchStart={handleCardTouchStart}
+              onTouchMove={handleCardTouchMove}
+              className="w-full max-w-[1060px] mx-auto max-h-full lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y overscroll-y-none pt-1"
+            >
               <div className="glass-monolith rounded-2xl p-6 sm:p-10 space-y-6 border border-[#22D3EE]/30 shadow-[0_0_60px_rgba(34,211,238,0.14)]">
                 {/* Top Header */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[rgba(245,240,230,0.1)] pb-5">

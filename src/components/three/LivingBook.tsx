@@ -297,8 +297,8 @@ export function LivingBook({
     if (bookPoseRef.current) {
       const closedX = isMobile ? 0 : 1.54;
       const openX = HALF_W; // Aligns spine (-HALF_W) cleanly at x = 0
-      // Portrait: float book in upper viewport center; card lives in bottom 42vh
-      const closedY = isPortrait ? 0.55 : isMobile ? 0.42 : 0.0;
+      // Portrait: float book cleanly in upper viewport above bottom 40vh card
+      const closedY = isPortrait ? 0.78 : isMobile ? 0.45 : 0.0;
       const openY = isPortrait ? 0.18 : -0.02;
 
       bookPoseRef.current.position.x = THREE.MathUtils.lerp(closedX, openX, openT);
