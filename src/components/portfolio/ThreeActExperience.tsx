@@ -261,23 +261,23 @@ export function ThreeActExperience() {
       <div id="act-contact" className="absolute top-[95%] left-0 w-px h-px" />
 
       {/* Fixed Interactive Viewport Stage — zero-blank crossfade layers */}
-      <div className="fixed inset-0 z-10 pointer-events-none flex items-center justify-center px-4 sm:px-8 pt-16 pb-6">
-        <div className="w-full max-w-[1360px] mx-auto relative min-h-[78vh]">
+      <div className="fixed inset-0 z-10 pointer-events-none flex items-center justify-center px-3 sm:px-8 pt-16 pb-20 md:pb-6">
+        <div className="w-full max-w-[1360px] mx-auto relative min-h-[76vh]">
           {/* ─────────────────────────────────────────────────────────────────
               ACT I — THE CLOSED 3D BOOK (0%–24% Scroll | Entry & Identity)
           ───────────────────────────────────────────────────────────────── */}
           <section
             aria-hidden={activeStage !== "home"}
             className={cn(
-              "absolute inset-0 flex items-center transition-[opacity,transform,visibility] duration-300 ease-out",
+              "absolute inset-0 flex items-end lg:items-center transition-[opacity,transform,visibility] duration-300 ease-out",
               activeStage === "home"
                 ? "opacity-100 translate-y-0 pointer-events-auto visible z-20"
                 : "opacity-0 -translate-y-4 pointer-events-none invisible z-0"
             )}
           >
-            <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                {/* Left Identity & About HUD */}
-                <div className="lg:col-span-6 pointer-events-auto space-y-5 glass-monolith rounded-xl p-6 sm:p-8 max-h-[calc(100vh-6.5rem)] overflow-y-auto lg:overflow-visible">
+            <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end lg:items-center">
+              {/* Left / Bottom-Mobile Identity & About HUD */}
+              <div className="lg:col-span-6 pointer-events-auto space-y-3 sm:space-y-5 glass-monolith rounded-xl p-4 sm:p-8 max-h-[54vh] lg:max-h-[calc(100vh-6.5rem)] overflow-y-auto lg:overflow-visible touch-pan-y">
                   {/* Status & Location Pill */}
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(34,211,238,0.16)] pb-3.5">
                     <div className="inline-flex items-center gap-2 font-mono text-xs text-[#10B981]">
@@ -297,7 +297,7 @@ export function ThreeActExperience() {
                     <span className="font-mono text-xs uppercase tracking-widest text-[#22D3EE] block">
                       ACT I · LIVING CODEX · VOLUME 01
                     </span>
-                    <h1 className="font-heading font-black text-4xl sm:text-6xl text-[#F5F0E6] tracking-tightest leading-none">
+                    <h1 className="font-heading font-black text-3xl sm:text-5xl lg:text-6xl text-[#F5F0E6] tracking-tightest leading-none">
                       {siteConfig.displayName}
                     </h1>
                     <p className="font-heading font-bold text-base sm:text-xl text-[#F59E0B]">
@@ -379,7 +379,7 @@ export function ThreeActExperience() {
                 : "opacity-0 scale-[0.97] translate-y-3 pointer-events-none invisible z-0"
             )}
           >
-            <div className="w-full max-w-[1160px] mx-auto max-h-[calc(100vh-6rem)] overflow-y-auto lg:overflow-visible">
+            <div className="w-full max-w-[1160px] mx-auto max-h-[calc(100vh-8.5rem)] lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y">
                 {/* Open Ivory Two-Page Spread Overlay */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-0 rounded-xl overflow-hidden shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] border border-[#F59E0B]/40">
                   {/* LEFT PAGE — SELECTED WORK 01 */}
@@ -619,7 +619,7 @@ export function ThreeActExperience() {
                 : "opacity-0 scale-[0.97] translate-y-3 pointer-events-none invisible z-0"
             )}
           >
-            <div className="w-full space-y-6 max-h-[calc(100vh-6rem)] overflow-y-auto lg:overflow-visible">
+            <div className="w-full space-y-6 max-h-[calc(100vh-8.5rem)] lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[rgba(34,211,238,0.2)] pb-4">
                   <div>
                     <span className="font-mono text-xs text-[#22D3EE] uppercase tracking-widest block mb-1">
@@ -713,7 +713,7 @@ export function ThreeActExperience() {
                 : "opacity-0 scale-[0.97] translate-y-3 pointer-events-none invisible z-0"
             )}
           >
-            <div className="w-full space-y-6 max-h-[calc(100vh-6rem)] overflow-y-auto lg:overflow-visible">
+            <div className="w-full space-y-6 max-h-[calc(100vh-8.5rem)] lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[rgba(34,211,238,0.2)] pb-4">
                   <div>
                     <span className="font-mono text-xs text-[#10B981] uppercase tracking-widest block mb-1">
@@ -865,7 +865,7 @@ export function ThreeActExperience() {
                 : "opacity-0 scale-[0.97] translate-y-3 pointer-events-none invisible z-0"
             )}
           >
-            <div className="w-full max-w-[1060px] mx-auto max-h-[calc(100vh-5.5rem)] overflow-y-auto lg:overflow-visible">
+            <div className="w-full max-w-[1060px] mx-auto max-h-[calc(100vh-8.5rem)] lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y">
                 <div className="glass-monolith rounded-2xl p-6 sm:p-10 space-y-6 border border-[#22D3EE]/30 shadow-[0_0_60px_rgba(34,211,238,0.14)]">
                   {/* Top Header */}
                   <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[rgba(245,240,230,0.1)] pb-5">
@@ -1053,6 +1053,35 @@ export function ThreeActExperience() {
             </div>
           </section>
         </div>
+      </div>
+
+      {/* Sleek Mobile Bottom Act Switcher Bar (Thumb-Friendly Navigation) */}
+      <div className="md:hidden fixed bottom-3 inset-x-3 z-40">
+        <nav
+          aria-label="Mobile Act Navigation"
+          className="glass-hud rounded-full px-2 py-1.5 flex items-center justify-between gap-1 shadow-[0_10px_30px_rgba(0,0,0,0.65)]"
+        >
+          {siteConfig.navItems.map((item) => {
+            const isActive = activeStage === item.actId;
+            const shortLabel =
+              item.label === "EXPERTISE" ? "SKILLS" : item.label;
+            return (
+              <button
+                key={item.actId}
+                type="button"
+                onClick={() => scrollToProgress(item.scrollProgress)}
+                className={cn(
+                  "flex-1 py-1.5 rounded-full font-mono text-[10px] tracking-wider uppercase transition-colors cursor-pointer",
+                  isActive
+                    ? "bg-[#22D3EE] text-[#060913] font-bold"
+                    : "text-[#CBD5E1] hover:text-[#F5F0E6]"
+                )}
+              >
+                {shortLabel}
+              </button>
+            );
+          })}
+        </nav>
       </div>
 
       {/* Interactive Project Deep-Dive Modal */}

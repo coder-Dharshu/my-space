@@ -14,6 +14,7 @@ interface LivingBookProps {
   scrollProgressRef: React.MutableRefObject<number>;
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
   isMobile: boolean;
+  isPortrait?: boolean;
   reducedMotion: boolean;
   onBookClick?: () => void;
 }
@@ -59,6 +60,7 @@ export function LivingBook({
   scrollProgressRef,
   pointerRef,
   isMobile,
+  isPortrait = false,
   reducedMotion,
   onBookClick,
 }: LivingBookProps) {
@@ -295,15 +297,18 @@ export function LivingBook({
     if (bookPoseRef.current) {
       const closedX = isMobile ? 0 : 1.54;
       const openX = HALF_W; // Aligns spine (-HALF_W) cleanly at x = 0
+      const closedY = isPortrait ? 1.38 : isMobile ? 0.65 : 0.0;
+      const openY = isPortrait ? 0.25 : -0.02;
+
       bookPoseRef.current.position.x = THREE.MathUtils.lerp(closedX, openX, openT);
-      bookPoseRef.current.position.y = THREE.MathUtils.lerp(0.0, -0.02, openT);
+      bookPoseRef.current.position.y = THREE.MathUtils.lerp(closedY, openY, openT);
 
       bookPoseRef.current.rotation.y = THREE.MathUtils.lerp(-0.40, 0.0, openT);
       bookPoseRef.current.rotation.x = THREE.MathUtils.lerp(0.10, 0.04, openT);
       bookPoseRef.current.rotation.z = THREE.MathUtils.lerp(-0.045, 0.0, openT);
 
-      const baseScale = isMobile ? 0.68 : 0.96;
-      const openScale = isMobile ? 0.64 : 1.02;
+      const baseScale = isPortrait ? 0.62 : isMobile ? 0.68 : 0.96;
+      const openScale = isPortrait ? 0.56 : isMobile ? 0.64 : 1.02;
       const s = THREE.MathUtils.lerp(baseScale, openScale, openT) * (1 + diveT * 0.35);
       bookPoseRef.current.scale.setScalar(s);
     }

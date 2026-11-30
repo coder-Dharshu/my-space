@@ -23,17 +23,30 @@ function CameraAndLightsRig({
   scrollProgressRef,
   pointerRef,
   isMobile,
+  isPortrait,
   reducedMotion,
 }: {
   scrollProgressRef: React.MutableRefObject<number>;
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
   isMobile: boolean;
+  isPortrait: boolean;
   reducedMotion: boolean;
 }) {
   const { camera } = useThree();
   const dampedScrollRef = useRef(0);
   const cameraLightRef = useRef<THREE.PointLight>(null);
   const lookTargetRef = useRef(new THREE.Vector3(0, 0, 0));
+
+  // Widen FOV slightly on narrow portrait screens so 3D spread & corridor monoliths frame cleanly
+  useEffect(() => {
+    if (camera instanceof THREE.PerspectiveCamera) {
+      const targetFov = isPortrait ? 54 : 44;
+      if (camera.fov !== targetFov) {
+        camera.fov = targetFov;
+        camera.updateProjectionMatrix();
+      }
+    }
+  }, [camera, isPortrait]);
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
@@ -50,9 +63,9 @@ function CameraAndLightsRig({
     const act2T = smoothstep(0.18, 0.42, p); // Approaching open book
     const diveT = smoothstep(0.50, 1.00, p); // Diving through pages into Z-corridor
 
-    // Base Z positions responsive to mobile vs desktop
-    const zClosed = isMobile ? 7.8 : 6.1;
-    const zOpen = isMobile ? 6.0 : 4.05;
+    // Base Z positions responsive to mobile/portrait vs desktop
+    const zClosed = isPortrait ? 8.2 : isMobile ? 7.4 : 6.1;
+    const zOpen = isPortrait ? 6.4 : isMobile ? 5.6 : 4.05;
     const zCorridorEnd = isMobile ? -33.2 : -33.8;
 
     let targetZ = THREE.MathUtils.lerp(zClosed, zOpen, act2T);
@@ -137,6 +150,7 @@ function SceneContent({
 }: PortfolioSceneCanvasProps) {
   const { size } = useThree();
   const isMobile = size.width < 768;
+  const isPortrait = size.width / Math.max(1, size.height) < 0.85;
 
   return (
     <>
@@ -147,6 +161,7 @@ function SceneContent({
         scrollProgressRef={scrollProgressRef}
         pointerRef={pointerRef}
         isMobile={isMobile}
+        isPortrait={isPortrait}
         reducedMotion={reducedMotion}
       />
 
@@ -159,6 +174,7 @@ function SceneContent({
         scrollProgressRef={scrollProgressRef}
         pointerRef={pointerRef}
         isMobile={isMobile}
+        isPortrait={isPortrait}
         reducedMotion={reducedMotion}
         onBookClick={onBookClick}
       />
