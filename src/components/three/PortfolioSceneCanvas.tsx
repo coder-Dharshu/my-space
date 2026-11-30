@@ -40,7 +40,8 @@ function CameraAndLightsRig({
   // Widen FOV slightly on narrow portrait screens so 3D spread & corridor monoliths frame cleanly
   useEffect(() => {
     if (camera instanceof THREE.PerspectiveCamera) {
-      const targetFov = isPortrait ? 54 : 44;
+      // Portrait phones: wider FOV so the book is fully visible in upper half
+      const targetFov = isPortrait ? 58 : 44;
       if (camera.fov !== targetFov) {
         camera.fov = targetFov;
         camera.updateProjectionMatrix();
@@ -64,8 +65,9 @@ function CameraAndLightsRig({
     const diveT = smoothstep(0.50, 1.00, p); // Diving through pages into Z-corridor
 
     // Base Z positions responsive to mobile/portrait vs desktop
-    const zClosed = isPortrait ? 8.2 : isMobile ? 7.4 : 6.1;
-    const zOpen = isPortrait ? 6.4 : isMobile ? 5.6 : 4.05;
+    // Portrait: pull camera back more so book in upper half is fully in frame
+    const zClosed = isPortrait ? 7.4 : isMobile ? 7.0 : 6.1;
+    const zOpen = isPortrait ? 5.8 : isMobile ? 5.4 : 4.05;
     const zCorridorEnd = isMobile ? -33.2 : -33.8;
 
     let targetZ = THREE.MathUtils.lerp(zClosed, zOpen, act2T);

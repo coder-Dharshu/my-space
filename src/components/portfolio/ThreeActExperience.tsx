@@ -262,7 +262,7 @@ export function ThreeActExperience() {
 
       {/* Fixed Interactive Viewport Stage — zero-blank crossfade layers */}
       <div className="fixed inset-0 z-10 pointer-events-none flex items-center justify-center px-3 sm:px-8 pt-16 pb-20 md:pb-6">
-        <div className="w-full max-w-[1360px] mx-auto relative min-h-[76vh]">
+        <div className="w-full max-w-[1360px] mx-auto relative h-full">
           {/* ─────────────────────────────────────────────────────────────────
               ACT I — THE CLOSED 3D BOOK (0%–24% Scroll | Entry & Identity)
           ───────────────────────────────────────────────────────────────── */}
@@ -275,95 +275,99 @@ export function ThreeActExperience() {
                 : "opacity-0 -translate-y-4 pointer-events-none invisible z-0"
             )}
           >
-            <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end lg:items-center">
-              {/* Left / Bottom-Mobile Identity & About HUD */}
-              <div className="lg:col-span-6 pointer-events-auto space-y-3 sm:space-y-5 glass-monolith rounded-xl p-4 sm:p-8 max-h-[54vh] lg:max-h-[calc(100vh-6.5rem)] overflow-y-auto lg:overflow-visible touch-pan-y">
-                  {/* Status & Location Pill */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(34,211,238,0.16)] pb-3.5">
-                    <div className="inline-flex items-center gap-2 font-mono text-xs text-[#10B981]">
-                      <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse shadow-[0_0_10px_#10B981]" />
-                      <span className="font-semibold uppercase tracking-wider">
-                        {siteConfig.availability}
-                      </span>
-                    </div>
-                    <div className="inline-flex items-center gap-1.5 font-mono text-xs text-[#94A3B8]">
-                      <MapPin className="w-3.5 h-3.5 text-[#F59E0B]" />
-                      <span>{siteConfig.location}</span>
-                    </div>
-                  </div>
-
-                  {/* Primary Identity */}
-                  <div className="space-y-2">
-                    <span className="font-mono text-xs uppercase tracking-widest text-[#22D3EE] block">
-                      ACT I · LIVING CODEX · VOLUME 01
+            <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-end lg:items-center">
+              {/* Mobile: compact identity card pinned at bottom, 3D book floats above */}
+              {/* Desktop: left column identity, right column open for 3D book */}
+              <div className="lg:col-span-6 pointer-events-auto space-y-2 sm:space-y-4 glass-monolith rounded-xl p-3.5 sm:p-8 max-h-[42vh] md:max-h-[48vh] lg:max-h-[calc(100vh-6.5rem)] overflow-y-auto lg:overflow-visible touch-pan-y">
+                {/* Status & Location Pill */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(34,211,238,0.16)] pb-2.5 sm:pb-3.5">
+                  <div className="inline-flex items-center gap-1.5 font-mono text-xs text-[#10B981]">
+                    <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse shadow-[0_0_10px_#10B981]" />
+                    <span className="font-semibold uppercase tracking-wider">
+                      {siteConfig.availability}
                     </span>
-                    <h1 className="font-heading font-black text-3xl sm:text-5xl lg:text-6xl text-[#F5F0E6] tracking-tightest leading-none">
-                      {siteConfig.displayName}
-                    </h1>
-                    <p className="font-heading font-bold text-base sm:text-xl text-[#F59E0B]">
-                      {siteConfig.role}
-                      <span className="block sm:inline font-mono text-xs sm:text-sm text-[#94A3B8] font-normal sm:ml-2">
-                        ({siteConfig.subRoles})
-                      </span>
-                    </p>
                   </div>
-
-                  {/* Concise About Me Summary */}
-                  <p className="font-sans text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
-                    {siteConfig.bio}
-                  </p>
-
-                  {/* Core Stack Tags */}
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {siteConfig.coreStackTags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-1 rounded bg-[#060913]/85 border border-[rgba(34,211,238,0.22)] font-mono text-[11px] text-[#22D3EE]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Primary Interaction Cues */}
-                  <div className="pt-2 flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => scrollToProgress(0.42)}
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-gradient-to-r from-[#22D3EE] to-[#10B981] text-[#060913] font-mono text-xs font-bold hover:brightness-110 transition-all shadow-cyanGlow cursor-pointer"
-                    >
-                      <BookOpen className="w-4 h-4" />
-                      <span>OPEN BOOK — EXPLORE WORKS</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => scrollToProgress(0.96)}
-                      className="inline-flex items-center gap-2 px-4 py-3 rounded-md border border-[#F59E0B]/50 text-[#F59E0B] hover:bg-[#F59E0B]/10 font-mono text-xs font-semibold transition-colors cursor-pointer"
-                    >
-                      <span>CONTACT</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-
-                  {/* Scroll or Click Cue */}
-                  <div className="pt-2 flex items-center gap-2 font-mono text-[11px] text-[#94A3B8]">
-                    <ArrowDown className="w-3.5 h-3.5 text-[#22D3EE] animate-bounce" />
-                    <span>Scroll or click the 3D hardcover book to open Selected Works</span>
+                  <div className="inline-flex items-center gap-1.5 font-mono text-xs text-[#94A3B8]">
+                    <MapPin className="w-3 h-3 text-[#F59E0B]" />
+                    <span className="hidden sm:inline">{siteConfig.location}</span>
+                    <span className="sm:hidden">Bengaluru, IN</span>
                   </div>
                 </div>
 
-                {/* Right column deliberately kept open for the hero 3D hardcover book */}
-                <div className="hidden lg:flex lg:col-span-6 justify-end items-end self-end pb-4">
+                {/* Primary Identity */}
+                <div className="space-y-1 sm:space-y-2">
+                  <span className="font-mono text-[10px] sm:text-xs uppercase tracking-widest text-[#22D3EE] block">
+                    ACT I · LIVING CODEX · VOLUME 01
+                  </span>
+                  <h1 className="font-heading font-black text-2xl sm:text-5xl lg:text-6xl text-[#F5F0E6] tracking-tightest leading-none">
+                    {siteConfig.displayName}
+                  </h1>
+                  <p className="font-heading font-bold text-sm sm:text-xl text-[#F59E0B]">
+                    {siteConfig.role}
+                    <span className="block sm:inline font-mono text-[11px] sm:text-sm text-[#94A3B8] font-normal sm:ml-2">
+                      ({siteConfig.subRoles})
+                    </span>
+                  </p>
+                </div>
+
+                {/* Concise About Me Summary — hidden on very small screens */}
+                <p className="hidden sm:block font-sans text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
+                  {siteConfig.bio}
+                </p>
+
+                {/* Core Stack Tags — scroll-x on mobile */}
+                <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-0.5 sm:pb-0 no-scrollbar">
+                  {siteConfig.coreStackTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="shrink-0 px-2 py-0.5 rounded bg-[#060913]/85 border border-[rgba(34,211,238,0.22)] font-mono text-[10px] sm:text-[11px] text-[#22D3EE]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Primary Interaction Cues */}
+                <div className="pt-1 sm:pt-2 flex flex-wrap items-center gap-2 sm:gap-3">
                   <button
                     type="button"
                     onClick={() => scrollToProgress(0.42)}
-                    className="pointer-events-auto glass-hud px-4 py-2 rounded-full font-mono text-xs text-[#F5F0E6] hover:border-[#F59E0B] transition-colors flex items-center gap-2 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-3 rounded-md bg-gradient-to-r from-[#22D3EE] to-[#10B981] text-[#060913] font-mono text-xs font-bold hover:brightness-110 transition-all shadow-cyanGlow cursor-pointer"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
-                    <span>Click Cover to Open Spread</span>
+                    <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    <span className="hidden sm:inline">OPEN BOOK — EXPLORE WORKS</span>
+                    <span className="sm:hidden">OPEN WORKS</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => scrollToProgress(0.96)}
+                    className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 sm:py-3 rounded-md border border-[#F59E0B]/50 text-[#F59E0B] hover:bg-[#F59E0B]/10 font-mono text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    <span>CONTACT</span>
+                    <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   </button>
                 </div>
+
+                {/* Scroll cue — compact on mobile */}
+                <div className="pt-1 sm:pt-2 flex items-center gap-1.5 sm:gap-2 font-mono text-[10px] sm:text-[11px] text-[#94A3B8]">
+                  <ArrowDown className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#22D3EE] animate-bounce" />
+                  <span className="hidden sm:inline">Scroll or click the 3D hardcover book to open Selected Works</span>
+                  <span className="sm:hidden">Scroll or tap book to explore</span>
+                </div>
+              </div>
+
+              {/* Right column deliberately kept open for the hero 3D hardcover book */}
+              <div className="hidden lg:flex lg:col-span-6 justify-end items-end self-end pb-4">
+                <button
+                  type="button"
+                  onClick={() => scrollToProgress(0.42)}
+                  className="pointer-events-auto glass-hud px-4 py-2 rounded-full font-mono text-xs text-[#F5F0E6] hover:border-[#F59E0B] transition-colors flex items-center gap-2 cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-[#F59E0B]" />
+                  <span>Click Cover to Open Spread</span>
+                </button>
+              </div>
             </div>
           </section>
 
@@ -380,230 +384,230 @@ export function ThreeActExperience() {
             )}
           >
             <div className="w-full max-w-[1160px] mx-auto max-h-[calc(100vh-8.5rem)] lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y">
-                {/* Open Ivory Two-Page Spread Overlay */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-0 rounded-xl overflow-hidden shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] border border-[#F59E0B]/40">
-                  {/* LEFT PAGE — SELECTED WORK 01 */}
-                  <div className="bg-ivory-paper text-[#0F172A] p-6 sm:p-8 flex flex-col justify-between space-y-6 lg:border-r lg:border-[#0F172A]/15 relative">
-                    {/* Subtle Spine Crease Gradient */}
-                    <div className="hidden lg:block pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#0F172A]/10 to-transparent" />
+              {/* Open Ivory Two-Page Spread Overlay */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-0 rounded-xl overflow-hidden shadow-[0_30px_80px_-15px_rgba(0,0,0,0.85)] border border-[#F59E0B]/40">
+                {/* LEFT PAGE — SELECTED WORK 01 */}
+                <div className="bg-ivory-paper text-[#0F172A] p-6 sm:p-8 flex flex-col justify-between space-y-6 lg:border-r lg:border-[#0F172A]/15 relative">
+                  {/* Subtle Spine Crease Gradient */}
+                  <div className="hidden lg:block pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#0F172A]/10 to-transparent" />
 
-                    <div className="space-y-5 relative z-10">
-                      <div className="flex items-center justify-between font-mono text-[11px] text-[#475569] border-b border-[#0F172A]/12 pb-3">
-                        <span className="font-bold text-[#0F172A]">ACT II · SELECTED WORKS</span>
-                        <span className="text-[#0E7490] font-semibold">FOLIO 01 / 03</span>
-                      </div>
-
-                      <div className="space-y-2">
-                        <h2 className="font-heading font-black text-2xl sm:text-3xl text-[#0F172A] tracking-tight">
-                          Engineered AI Systems
-                        </h2>
-                        <p className="font-sans text-xs sm:text-sm text-[#475569]">
-                          Open any entry below to inspect live architecture pipelines, workflow graphs, and source repositories.
-                        </p>
-                      </div>
-
-                      {/* Project 01 Card */}
-                      <div className="p-5 rounded-lg bg-white/80 border border-[#0F172A]/12 hover:border-[#0891B2] hover:shadow-[0_0_24px_rgba(34,211,238,0.22)] transition-all space-y-3.5 group">
-                        <div className="flex items-center justify-between font-mono text-[11px]">
-                          <span className="font-bold text-[#0E7490]">
-                            01 — {ragProject.period} · {ragProject.category.toUpperCase()}
-                          </span>
-                          <span className="px-2 py-0.5 rounded bg-[#10B981]/15 text-[#047857] font-semibold">
-                            94.2% Recall@5
-                          </span>
-                        </div>
-
-                        <h3 className="font-heading font-black text-xl text-[#0F172A] group-hover:text-[#0E7490] transition-colors">
-                          {ragProject.title}
-                        </h3>
-
-                        <p className="font-sans text-xs sm:text-sm text-[#334155] leading-relaxed">
-                          {ragProject.tagline}.
-                        </p>
-
-                        <div className="flex flex-wrap gap-1.5">
-                          {ragProject.techStack.slice(0, 6).map((tech) => (
-                            <span
-                              key={tech}
-                              className="px-2 py-0.5 rounded bg-[#0F172A]/5 border border-[#0F172A]/10 font-mono text-[11px] text-[#0F172A]"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="pt-2 flex flex-wrap items-center gap-3">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedProject(ragProject)}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-[#0F172A] text-[#F5F0E6] hover:bg-[#0E7490] font-mono text-xs font-semibold transition-colors cursor-pointer"
-                          >
-                            <Eye className="w-3.5 h-3.5" />
-                            <span>INSPECT ARCHITECTURE</span>
-                          </button>
-
-                          {ragProject.githubUrl && (
-                            <a
-                              href={ragProject.githubUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-[#0F172A]/25 text-[#0F172A] hover:border-[#0F172A] font-mono text-xs font-semibold transition-colors"
-                            >
-                              <Github className="w-3.5 h-3.5" />
-                              <span>GITHUB</span>
-                            </a>
-                          )}
-                        </div>
-                      </div>
+                  <div className="space-y-5 relative z-10">
+                    <div className="flex items-center justify-between font-mono text-[11px] text-[#475569] border-b border-[#0F172A]/12 pb-3">
+                      <span className="font-bold text-[#0F172A]">ACT II · SELECTED WORKS</span>
+                      <span className="text-[#0E7490] font-semibold">FOLIO 01 / 03</span>
                     </div>
 
-                    <div className="pt-3 border-t border-[#0F172A]/12 flex items-center justify-between font-mono text-xs text-[#475569] relative z-10">
-                      <span>Scroll deeper to dive inside the pages</span>
-                      <button
-                        type="button"
-                        onClick={() => scrollToProgress(0.64)}
-                        className="text-[#0E7490] hover:text-[#0F172A] font-bold inline-flex items-center gap-1 cursor-pointer"
-                      >
-                        <span>DIVE INSIDE</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
+                    <div className="space-y-2">
+                      <h2 className="font-heading font-black text-2xl sm:text-3xl text-[#0F172A] tracking-tight">
+                        Engineered AI Systems
+                      </h2>
+                      <p className="font-sans text-xs sm:text-sm text-[#475569]">
+                        Open any entry below to inspect live architecture pipelines, workflow graphs, and source repositories.
+                      </p>
+                    </div>
+
+                    {/* Project 01 Card */}
+                    <div className="p-5 rounded-lg bg-white/80 border border-[#0F172A]/12 hover:border-[#0891B2] hover:shadow-[0_0_24px_rgba(34,211,238,0.22)] transition-all space-y-3.5 group">
+                      <div className="flex items-center justify-between font-mono text-[11px]">
+                        <span className="font-bold text-[#0E7490]">
+                          01 — {ragProject.period} · {ragProject.category.toUpperCase()}
+                        </span>
+                        <span className="px-2 py-0.5 rounded bg-[#10B981]/15 text-[#047857] font-semibold">
+                          94.2% Recall@5
+                        </span>
+                      </div>
+
+                      <h3 className="font-heading font-black text-xl text-[#0F172A] group-hover:text-[#0E7490] transition-colors">
+                        {ragProject.title}
+                      </h3>
+
+                      <p className="font-sans text-xs sm:text-sm text-[#334155] leading-relaxed">
+                        {ragProject.tagline}.
+                      </p>
+
+                      <div className="flex flex-wrap gap-1.5">
+                        {ragProject.techStack.slice(0, 6).map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2 py-0.5 rounded bg-[#0F172A]/5 border border-[#0F172A]/10 font-mono text-[11px] text-[#0F172A]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="pt-2 flex flex-wrap items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(ragProject)}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-[#0F172A] text-[#F5F0E6] hover:bg-[#0E7490] font-mono text-xs font-semibold transition-colors cursor-pointer"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>INSPECT ARCHITECTURE</span>
+                        </button>
+
+                        {ragProject.githubUrl && (
+                          <a
+                            href={ragProject.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-[#0F172A]/25 text-[#0F172A] hover:border-[#0F172A] font-mono text-xs font-semibold transition-colors"
+                          >
+                            <Github className="w-3.5 h-3.5" />
+                            <span>GITHUB</span>
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
 
-                  {/* RIGHT PAGE — PROJECTS 02 & 03 + ARCHIVE */}
-                  <div className="bg-ivory-paper text-[#0F172A] p-6 sm:p-8 flex flex-col justify-between space-y-4 relative">
-                    <div className="hidden lg:block pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#0F172A]/10 to-transparent" />
-
-                    <div className="space-y-4 relative z-10">
-                      <div className="flex items-center justify-between font-mono text-[11px] text-[#475569] border-b border-[#0F172A]/12 pb-3">
-                        <span className="font-semibold text-[#D97706]">FOLIO 02 / ARCHIVE</span>
-                        <Link
-                          href="/projects"
-                          className="text-[#0F172A] hover:text-[#0E7490] font-semibold inline-flex items-center gap-1"
-                        >
-                          <span>FULL ARCHIVE</span>
-                          <ArrowUpRight className="w-3 h-3" />
-                        </Link>
-                      </div>
-
-                      {/* Project 02 — IDP */}
-                      <div className="p-4 sm:p-5 rounded-lg bg-white/80 border border-[#0F172A]/12 hover:border-[#D97706] hover:shadow-[0_0_24px_rgba(245,158,11,0.2)] transition-all space-y-2.5 group">
-                        <div className="flex items-center justify-between font-mono text-[11px]">
-                          <span className="font-bold text-[#B45309]">
-                            02 — {idpProject.period} · {idpProject.category.toUpperCase()}
-                          </span>
-                          <span className="text-[#475569]">99.8% Schema Pass</span>
-                        </div>
-
-                        <h3 className="font-heading font-black text-lg text-[#0F172A] group-hover:text-[#B45309] transition-colors">
-                          {idpProject.title}
-                        </h3>
-
-                        <p className="font-sans text-xs text-[#334155] leading-relaxed">
-                          {idpProject.tagline}.
-                        </p>
-
-                        <div className="flex flex-wrap gap-1.5">
-                          {idpProject.techStack.slice(0, 5).map((tech) => (
-                            <span
-                              key={tech}
-                              className="px-2 py-0.5 rounded bg-[#0F172A]/5 font-mono text-[11px] text-[#0F172A]"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="pt-1 flex flex-wrap items-center gap-2.5">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedProject(idpProject)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0F172A] text-[#F5F0E6] hover:bg-[#B45309] font-mono text-[11px] font-semibold transition-colors cursor-pointer"
-                          >
-                            <Eye className="w-3 h-3" />
-                            <span>INSPECT</span>
-                          </button>
-                          {idpProject.githubUrl && (
-                            <a
-                              href={idpProject.githubUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#0F172A]/25 text-[#0F172A] hover:border-[#0F172A] font-mono text-[11px] font-semibold transition-colors"
-                            >
-                              <Github className="w-3 h-3" />
-                              <span>CODE</span>
-                            </a>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Project 03 — PRAMAAN */}
-                      <div className="p-4 sm:p-5 rounded-lg bg-white/80 border border-[#0F172A]/12 hover:border-[#059669] hover:shadow-[0_0_24px_rgba(16,185,129,0.2)] transition-all space-y-2.5 group">
-                        <div className="flex items-center justify-between font-mono text-[11px]">
-                          <span className="font-bold text-[#047857]">
-                            03 — {pramaanProject.period} · {pramaanProject.category.toUpperCase()}
-                          </span>
-                          <span className="text-[#475569]">0.0% Hallucination</span>
-                        </div>
-
-                        <h3 className="font-heading font-black text-lg text-[#0F172A] group-hover:text-[#047857] transition-colors">
-                          {pramaanProject.title}
-                        </h3>
-
-                        <p className="font-sans text-xs text-[#334155] leading-relaxed">
-                          {pramaanProject.tagline}.
-                        </p>
-
-                        <div className="flex flex-wrap gap-1.5">
-                          {pramaanProject.techStack.slice(0, 5).map((tech) => (
-                            <span
-                              key={tech}
-                              className="px-2 py-0.5 rounded bg-[#0F172A]/5 font-mono text-[11px] text-[#0F172A]"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="pt-1 flex flex-wrap items-center gap-2.5">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedProject(pramaanProject)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0F172A] text-[#F5F0E6] hover:bg-[#047857] font-mono text-[11px] font-semibold transition-colors cursor-pointer"
-                          >
-                            <Eye className="w-3 h-3" />
-                            <span>INSPECT</span>
-                          </button>
-                          {pramaanProject.githubUrl && (
-                            <a
-                              href={pramaanProject.githubUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#0F172A]/25 text-[#0F172A] hover:border-[#0F172A] font-mono text-[11px] font-semibold transition-colors"
-                            >
-                              <Github className="w-3 h-3" />
-                              <span>CODE</span>
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-[#0F172A]/12 flex flex-wrap items-center justify-between gap-2 font-mono text-xs relative z-10">
-                      <span className="text-[#475569] text-[11px]">
-                        Top 3 Flagship Architectures
-                      </span>
-                      <Link
-                        href="/projects"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-[#0F172A] text-[#F5F0E6] hover:bg-[#0E7490] font-bold transition-colors"
-                      >
-                        <FolderGit2 className="w-3.5 h-3.5" />
-                        <span>VIEW ALL PROJECTS</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
+                  <div className="pt-3 border-t border-[#0F172A]/12 flex items-center justify-between font-mono text-xs text-[#475569] relative z-10">
+                    <span>Scroll deeper to dive inside the pages</span>
+                    <button
+                      type="button"
+                      onClick={() => scrollToProgress(0.64)}
+                      className="text-[#0E7490] hover:text-[#0F172A] font-bold inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>DIVE INSIDE</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
                   </div>
                 </div>
+
+                {/* RIGHT PAGE — PROJECTS 02 & 03 + ARCHIVE */}
+                <div className="bg-ivory-paper text-[#0F172A] p-6 sm:p-8 flex flex-col justify-between space-y-4 relative">
+                  <div className="hidden lg:block pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#0F172A]/10 to-transparent" />
+
+                  <div className="space-y-4 relative z-10">
+                    <div className="flex items-center justify-between font-mono text-[11px] text-[#475569] border-b border-[#0F172A]/12 pb-3">
+                      <span className="font-semibold text-[#D97706]">FOLIO 02 / ARCHIVE</span>
+                      <Link
+                        href="/projects"
+                        className="text-[#0F172A] hover:text-[#0E7490] font-semibold inline-flex items-center gap-1"
+                      >
+                        <span>FULL ARCHIVE</span>
+                        <ArrowUpRight className="w-3 h-3" />
+                      </Link>
+                    </div>
+
+                    {/* Project 02 — IDP */}
+                    <div className="p-4 sm:p-5 rounded-lg bg-white/80 border border-[#0F172A]/12 hover:border-[#D97706] hover:shadow-[0_0_24px_rgba(245,158,11,0.2)] transition-all space-y-2.5 group">
+                      <div className="flex items-center justify-between font-mono text-[11px]">
+                        <span className="font-bold text-[#B45309]">
+                          02 — {idpProject.period} · {idpProject.category.toUpperCase()}
+                        </span>
+                        <span className="text-[#475569]">99.8% Schema Pass</span>
+                      </div>
+
+                      <h3 className="font-heading font-black text-lg text-[#0F172A] group-hover:text-[#B45309] transition-colors">
+                        {idpProject.title}
+                      </h3>
+
+                      <p className="font-sans text-xs text-[#334155] leading-relaxed">
+                        {idpProject.tagline}.
+                      </p>
+
+                      <div className="flex flex-wrap gap-1.5">
+                        {idpProject.techStack.slice(0, 5).map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2 py-0.5 rounded bg-[#0F172A]/5 font-mono text-[11px] text-[#0F172A]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="pt-1 flex flex-wrap items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(idpProject)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0F172A] text-[#F5F0E6] hover:bg-[#B45309] font-mono text-[11px] font-semibold transition-colors cursor-pointer"
+                        >
+                          <Eye className="w-3 h-3" />
+                          <span>INSPECT</span>
+                        </button>
+                        {idpProject.githubUrl && (
+                          <a
+                            href={idpProject.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#0F172A]/25 text-[#0F172A] hover:border-[#0F172A] font-mono text-[11px] font-semibold transition-colors"
+                          >
+                            <Github className="w-3 h-3" />
+                            <span>CODE</span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Project 03 — PRAMAAN */}
+                    <div className="p-4 sm:p-5 rounded-lg bg-white/80 border border-[#0F172A]/12 hover:border-[#059669] hover:shadow-[0_0_24px_rgba(16,185,129,0.2)] transition-all space-y-2.5 group">
+                      <div className="flex items-center justify-between font-mono text-[11px]">
+                        <span className="font-bold text-[#047857]">
+                          03 — {pramaanProject.period} · {pramaanProject.category.toUpperCase()}
+                        </span>
+                        <span className="text-[#475569]">0.0% Hallucination</span>
+                      </div>
+
+                      <h3 className="font-heading font-black text-lg text-[#0F172A] group-hover:text-[#047857] transition-colors">
+                        {pramaanProject.title}
+                      </h3>
+
+                      <p className="font-sans text-xs text-[#334155] leading-relaxed">
+                        {pramaanProject.tagline}.
+                      </p>
+
+                      <div className="flex flex-wrap gap-1.5">
+                        {pramaanProject.techStack.slice(0, 5).map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2 py-0.5 rounded bg-[#0F172A]/5 font-mono text-[11px] text-[#0F172A]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="pt-1 flex flex-wrap items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(pramaanProject)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0F172A] text-[#F5F0E6] hover:bg-[#047857] font-mono text-[11px] font-semibold transition-colors cursor-pointer"
+                        >
+                          <Eye className="w-3 h-3" />
+                          <span>INSPECT</span>
+                        </button>
+                        {pramaanProject.githubUrl && (
+                          <a
+                            href={pramaanProject.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-[#0F172A]/25 text-[#0F172A] hover:border-[#0F172A] font-mono text-[11px] font-semibold transition-colors"
+                          >
+                            <Github className="w-3 h-3" />
+                            <span>CODE</span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-3 border-t border-[#0F172A]/12 flex flex-wrap items-center justify-between gap-2 font-mono text-xs relative z-10">
+                    <span className="text-[#475569] text-[11px]">
+                      Top 3 Flagship Architectures
+                    </span>
+                    <Link
+                      href="/projects"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-[#0F172A] text-[#F5F0E6] hover:bg-[#0E7490] font-bold transition-colors"
+                    >
+                      <FolderGit2 className="w-3.5 h-3.5" />
+                      <span>VIEW ALL PROJECTS</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -620,84 +624,84 @@ export function ThreeActExperience() {
             )}
           >
             <div className="w-full space-y-6 max-h-[calc(100vh-8.5rem)] lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[rgba(34,211,238,0.2)] pb-4">
-                  <div>
-                    <span className="font-mono text-xs text-[#22D3EE] uppercase tracking-widest block mb-1">
-                      ACT III · SPATIAL CORRIDOR · EXPERTISE
-                    </span>
-                    <h2 className="font-heading font-black text-3xl sm:text-5xl text-[#F5F0E6] tracking-tight">
-                      Engineering Pillars
-                    </h2>
-                  </div>
-                  <div className="flex items-center gap-3 font-mono text-xs">
-                    <Link
-                      href="/expertise"
-                      className="px-3.5 py-2 rounded glass-hud text-[#F5F0E6] hover:border-[#22D3EE] transition-colors inline-flex items-center gap-1.5"
-                    >
-                      <span>FULL SPECIFICATIONS</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#22D3EE]" />
-                    </Link>
-                  </div>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[rgba(34,211,238,0.2)] pb-4">
+                <div>
+                  <span className="font-mono text-xs text-[#22D3EE] uppercase tracking-widest block mb-1">
+                    ACT III · SPATIAL CORRIDOR · EXPERTISE
+                  </span>
+                  <h2 className="font-heading font-black text-3xl sm:text-5xl text-[#F5F0E6] tracking-tight">
+                    Engineering Pillars
+                  </h2>
                 </div>
+                <div className="flex items-center gap-3 font-mono text-xs">
+                  <Link
+                    href="/expertise"
+                    className="px-3.5 py-2 rounded glass-hud text-[#F5F0E6] hover:border-[#22D3EE] transition-colors inline-flex items-center gap-1.5"
+                  >
+                    <span>FULL SPECIFICATIONS</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#22D3EE]" />
+                  </Link>
+                </div>
+              </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                  {expertisePillars.map((pillar) => {
-                    const accentText =
-                      pillar.accent === "cyan"
-                        ? "text-[#22D3EE]"
-                        : pillar.accent === "emerald"
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {expertisePillars.map((pillar) => {
+                  const accentText =
+                    pillar.accent === "cyan"
+                      ? "text-[#22D3EE]"
+                      : pillar.accent === "emerald"
                         ? "text-[#10B981]"
                         : "text-[#F59E0B]";
-                    const accentBorder =
-                      pillar.accent === "cyan"
-                        ? "hover:border-[#22D3EE]"
-                        : pillar.accent === "emerald"
+                  const accentBorder =
+                    pillar.accent === "cyan"
+                      ? "hover:border-[#22D3EE]"
+                      : pillar.accent === "emerald"
                         ? "hover:border-[#10B981]"
                         : "hover:border-[#F59E0B]";
 
-                    return (
-                      <div
-                        key={pillar.num}
-                        className={`glass-monolith rounded-xl p-6 space-y-4 transition-all ${accentBorder} flex flex-col justify-between`}
-                      >
-                        <div className="space-y-3">
-                          <div className="flex items-center justify-between font-mono text-xs">
-                            <span className={`font-bold ${accentText}`}>[{pillar.num}]</span>
-                            <span className="text-[#94A3B8] text-[11px]">{pillar.metric}</span>
-                          </div>
-                          <h3 className="font-heading font-bold text-xl text-[#F5F0E6]">
-                            {pillar.title}
-                          </h3>
-                          <p className="font-sans text-sm text-[#CBD5E1] leading-relaxed">
-                            {pillar.summary}
-                          </p>
+                  return (
+                    <div
+                      key={pillar.num}
+                      className={`glass-monolith rounded-xl p-6 space-y-4 transition-all ${accentBorder} flex flex-col justify-between`}
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between font-mono text-xs">
+                          <span className={`font-bold ${accentText}`}>[{pillar.num}]</span>
+                          <span className="text-[#94A3B8] text-[11px]">{pillar.metric}</span>
                         </div>
-
-                        <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[rgba(245,240,230,0.08)]">
-                          {pillar.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="px-2 py-0.5 rounded bg-[#060913]/85 border border-[rgba(245,240,230,0.1)] font-mono text-[11px] text-[#CBD5E1]"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
+                        <h3 className="font-heading font-bold text-xl text-[#F5F0E6]">
+                          {pillar.title}
+                        </h3>
+                        <p className="font-sans text-sm text-[#CBD5E1] leading-relaxed">
+                          {pillar.summary}
+                        </p>
                       </div>
-                    );
-                  })}
-                </div>
 
-                <div className="flex justify-center pt-1">
-                  <button
-                    type="button"
-                    onClick={() => scrollToProgress(0.80)}
-                    className="glass-hud px-4 py-2 rounded-full font-mono text-xs text-[#CBD5E1] hover:text-[#22D3EE] transition-colors inline-flex items-center gap-2 cursor-pointer"
-                  >
-                    <span>Continue Deeper: Credentials &amp; Archive</span>
-                    <ArrowDown className="w-3.5 h-3.5 text-[#22D3EE]" />
-                  </button>
-                </div>
+                      <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[rgba(245,240,230,0.08)]">
+                        {pillar.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-2 py-0.5 rounded bg-[#060913]/85 border border-[rgba(245,240,230,0.1)] font-mono text-[11px] text-[#CBD5E1]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="flex justify-center pt-1">
+                <button
+                  type="button"
+                  onClick={() => scrollToProgress(0.80)}
+                  className="glass-hud px-4 py-2 rounded-full font-mono text-xs text-[#CBD5E1] hover:text-[#22D3EE] transition-colors inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <span>Continue Deeper: Credentials &amp; Archive</span>
+                  <ArrowDown className="w-3.5 h-3.5 text-[#22D3EE]" />
+                </button>
+              </div>
             </div>
           </section>
 
@@ -714,142 +718,142 @@ export function ThreeActExperience() {
             )}
           >
             <div className="w-full space-y-6 max-h-[calc(100vh-8.5rem)] lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[rgba(34,211,238,0.2)] pb-4">
-                  <div>
-                    <span className="font-mono text-xs text-[#10B981] uppercase tracking-widest block mb-1">
-                      ACT III · DEPTH LAYER · CREDENTIALS &amp; LABS
-                    </span>
-                    <h2 className="font-heading font-black text-3xl sm:text-5xl text-[#F5F0E6] tracking-tight">
-                      Background &amp; R&amp;D Archive
-                    </h2>
-                  </div>
-                  <Link
-                    href="/about"
-                    className="px-3.5 py-2 rounded glass-hud font-mono text-xs text-[#F5F0E6] hover:border-[#10B981] transition-colors inline-flex items-center gap-1.5 self-start sm:self-auto"
-                  >
-                    <span>FULL BIO &amp; CREDENTIALS</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#10B981]" />
-                  </Link>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[rgba(34,211,238,0.2)] pb-4">
+                <div>
+                  <span className="font-mono text-xs text-[#10B981] uppercase tracking-widest block mb-1">
+                    ACT III · DEPTH LAYER · CREDENTIALS &amp; LABS
+                  </span>
+                  <h2 className="font-heading font-black text-3xl sm:text-5xl text-[#F5F0E6] tracking-tight">
+                    Background &amp; R&amp;D Archive
+                  </h2>
                 </div>
+                <Link
+                  href="/about"
+                  className="px-3.5 py-2 rounded glass-hud font-mono text-xs text-[#F5F0E6] hover:border-[#10B981] transition-colors inline-flex items-center gap-1.5 self-start sm:self-auto"
+                >
+                  <span>FULL BIO &amp; CREDENTIALS</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#10B981]" />
+                </Link>
+              </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                  {/* Left: Experience, Education, Certifications */}
-                  <div className="lg:col-span-7 space-y-4">
-                    {experienceData.map((exp) => (
-                      <div key={exp.id} className="glass-monolith rounded-xl p-5 sm:p-6 space-y-3">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <div>
-                            <span className="font-mono text-[11px] uppercase tracking-wider text-[#F59E0B] block">
-                              INDUSTRY EXPERIENCE
-                            </span>
-                            <h3 className="font-heading font-bold text-lg text-[#F5F0E6]">
-                              {exp.role} · {exp.organization}
-                            </h3>
-                          </div>
-                          <span className="font-mono text-xs text-[#94A3B8]">{exp.period}</span>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                {/* Left: Experience, Education, Certifications */}
+                <div className="lg:col-span-7 space-y-4">
+                  {experienceData.map((exp) => (
+                    <div key={exp.id} className="glass-monolith rounded-xl p-5 sm:p-6 space-y-3">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <div>
+                          <span className="font-mono text-[11px] uppercase tracking-wider text-[#F59E0B] block">
+                            INDUSTRY EXPERIENCE
+                          </span>
+                          <h3 className="font-heading font-bold text-lg text-[#F5F0E6]">
+                            {exp.role} · {exp.organization}
+                          </h3>
                         </div>
-                        <p className="font-sans text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
-                          {exp.description}
+                        <span className="font-mono text-xs text-[#94A3B8]">{exp.period}</span>
+                      </div>
+                      <p className="font-sans text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+                        {exp.description}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {exp.technologies.map((t) => (
+                          <span
+                            key={t}
+                            className="px-2 py-0.5 rounded bg-[#060913]/85 font-mono text-[11px] text-[#22D3EE]"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {educationData.map((edu) => (
+                      <div key={edu.id} className="glass-monolith rounded-xl p-5 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="font-mono text-[11px] text-[#22D3EE]">EDUCATION</span>
+                          {edu.cgpa && (
+                            <span className="px-2 py-0.5 rounded bg-[#10B981]/20 text-[#10B981] font-mono text-[11px] font-bold">
+                              CGPA {edu.cgpa}
+                            </span>
+                          )}
+                        </div>
+                        <h4 className="font-heading font-bold text-sm text-[#F5F0E6]">
+                          {edu.degree}
+                        </h4>
+                        <p className="font-mono text-xs text-[#94A3B8]">
+                          {edu.institution} · {edu.location}
                         </p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {exp.technologies.map((t) => (
-                            <span
-                              key={t}
-                              className="px-2 py-0.5 rounded bg-[#060913]/85 font-mono text-[11px] text-[#22D3EE]"
-                            >
-                              {t}
-                            </span>
-                          ))}
-                        </div>
                       </div>
                     ))}
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {educationData.map((edu) => (
-                        <div key={edu.id} className="glass-monolith rounded-xl p-5 space-y-2">
-                          <div className="flex items-center justify-between">
-                            <span className="font-mono text-[11px] text-[#22D3EE]">EDUCATION</span>
-                            {edu.cgpa && (
-                              <span className="px-2 py-0.5 rounded bg-[#10B981]/20 text-[#10B981] font-mono text-[11px] font-bold">
-                                CGPA {edu.cgpa}
-                              </span>
-                            )}
-                          </div>
-                          <h4 className="font-heading font-bold text-sm text-[#F5F0E6]">
-                            {edu.degree}
-                          </h4>
-                          <p className="font-mono text-xs text-[#94A3B8]">
-                            {edu.institution} · {edu.location}
-                          </p>
-                        </div>
-                      ))}
-
-                      <div className="glass-monolith rounded-xl p-5 space-y-2.5">
-                        <span className="font-mono text-[11px] text-[#F59E0B] block">
-                          CERTIFICATIONS
-                        </span>
-                        <ul className="space-y-1.5 font-sans text-xs text-[#CBD5E1]">
-                          {certificationsData.map((c) => (
-                            <li key={c.id} className="flex items-start gap-2">
-                              <Check className="w-3.5 h-3.5 text-[#10B981] shrink-0 mt-0.5" />
-                              <span>{c.title}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Right: Clean All-Projects & Archive Directory Portal */}
-                  <div className="lg:col-span-5 glass-monolith rounded-xl p-6 flex flex-col justify-between space-y-5">
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between border-b border-[rgba(245,240,230,0.1)] pb-3">
-                        <span className="font-mono text-xs text-[#22D3EE] flex items-center gap-1.5 font-semibold">
-                          <FolderGit2 className="w-4 h-4" />
-                          <span>COMPLETE ARCHIVE</span>
-                        </span>
-                        <span className="font-mono text-[10px] text-[#10B981] uppercase">
-                          FAST LOW-MOTION VIEW
-                        </span>
-                      </div>
-
-                      <p className="font-sans text-sm text-[#CBD5E1] leading-relaxed">
-                        Browse the full directory of production builds, R&amp;D prototypes, and technical architecture notes in a clean, distraction-free index.
-                      </p>
-
-                      <div className="space-y-2.5 pt-1">
-                        <Link
-                          href="/projects"
-                          className="w-full p-3.5 rounded-lg bg-[#22D3EE] text-[#060913] hover:bg-[#38BDF8] font-mono text-xs font-bold flex items-center justify-between transition-colors"
-                        >
-                          <span>VIEW ALL PROJECTS &amp; PROTOTYPES</span>
-                          <ArrowUpRight className="w-4 h-4" />
-                        </Link>
-                        <Link
-                          href="/writing"
-                          className="w-full p-3 rounded-lg bg-[#060913]/80 border border-[rgba(245,240,230,0.12)] hover:border-[#F59E0B] text-[#CBD5E1] hover:text-[#F5F0E6] font-mono text-xs flex items-center justify-between transition-colors"
-                        >
-                          <span>TECHNICAL ESSAYS &amp; BENCHMARKS</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 text-[#F59E0B]" />
-                        </Link>
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-[rgba(245,240,230,0.08)] flex items-center justify-between font-mono text-xs">
-                      <Link href="/about" className="text-[#CBD5E1] hover:text-[#22D3EE]">
-                        Full Bio →
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => scrollToProgress(0.96)}
-                        className="text-[#F59E0B] font-bold hover:underline inline-flex items-center gap-1 cursor-pointer"
-                      >
-                        <span>Contact Stage</span>
-                        <ArrowDown className="w-3.5 h-3.5" />
-                      </button>
+                    <div className="glass-monolith rounded-xl p-5 space-y-2.5">
+                      <span className="font-mono text-[11px] text-[#F59E0B] block">
+                        CERTIFICATIONS
+                      </span>
+                      <ul className="space-y-1.5 font-sans text-xs text-[#CBD5E1]">
+                        {certificationsData.map((c) => (
+                          <li key={c.id} className="flex items-start gap-2">
+                            <Check className="w-3.5 h-3.5 text-[#10B981] shrink-0 mt-0.5" />
+                            <span>{c.title}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
                 </div>
+
+                {/* Right: Clean All-Projects & Archive Directory Portal */}
+                <div className="lg:col-span-5 glass-monolith rounded-xl p-6 flex flex-col justify-between space-y-5">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between border-b border-[rgba(245,240,230,0.1)] pb-3">
+                      <span className="font-mono text-xs text-[#22D3EE] flex items-center gap-1.5 font-semibold">
+                        <FolderGit2 className="w-4 h-4" />
+                        <span>COMPLETE ARCHIVE</span>
+                      </span>
+                      <span className="font-mono text-[10px] text-[#10B981] uppercase">
+                        FAST LOW-MOTION VIEW
+                      </span>
+                    </div>
+
+                    <p className="font-sans text-sm text-[#CBD5E1] leading-relaxed">
+                      Browse the full directory of production builds, R&amp;D prototypes, and technical architecture notes in a clean, distraction-free index.
+                    </p>
+
+                    <div className="space-y-2.5 pt-1">
+                      <Link
+                        href="/projects"
+                        className="w-full p-3.5 rounded-lg bg-[#22D3EE] text-[#060913] hover:bg-[#38BDF8] font-mono text-xs font-bold flex items-center justify-between transition-colors"
+                      >
+                        <span>VIEW ALL PROJECTS &amp; PROTOTYPES</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </Link>
+                      <Link
+                        href="/writing"
+                        className="w-full p-3 rounded-lg bg-[#060913]/80 border border-[rgba(245,240,230,0.12)] hover:border-[#F59E0B] text-[#CBD5E1] hover:text-[#F5F0E6] font-mono text-xs flex items-center justify-between transition-colors"
+                      >
+                        <span>TECHNICAL ESSAYS &amp; BENCHMARKS</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#F59E0B]" />
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div className="pt-3 border-t border-[rgba(245,240,230,0.08)] flex items-center justify-between font-mono text-xs">
+                    <Link href="/about" className="text-[#CBD5E1] hover:text-[#22D3EE]">
+                      Full Bio →
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => scrollToProgress(0.96)}
+                      className="text-[#F59E0B] font-bold hover:underline inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>Contact Stage</span>
+                      <ArrowDown className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -866,214 +870,218 @@ export function ThreeActExperience() {
             )}
           >
             <div className="w-full max-w-[1060px] mx-auto max-h-[calc(100vh-8.5rem)] lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y">
-                <div className="glass-monolith rounded-2xl p-6 sm:p-10 space-y-6 border border-[#22D3EE]/30 shadow-[0_0_60px_rgba(34,211,238,0.14)]">
-                  {/* Top Header */}
-                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[rgba(245,240,230,0.1)] pb-5">
-                    <div className="space-y-2">
-                      <div className="inline-flex items-center gap-2 font-mono text-xs text-[#10B981]">
-                        <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-                        <span>{siteConfig.availability} · {siteConfig.location}</span>
-                      </div>
-                      <h2 className="font-heading font-black text-3xl sm:text-5xl text-[#F5F0E6] tracking-tight">
-                        Let&rsquo;s Connect.
-                      </h2>
-                      <p className="font-sans text-sm text-[#CBD5E1] max-w-xl">
-                        Open to AI/ML Engineer, Full Stack AI Engineer, Software Engineer, and Full Stack Developer roles.
-                      </p>
+              <div className="glass-monolith rounded-2xl p-6 sm:p-10 space-y-6 border border-[#22D3EE]/30 shadow-[0_0_60px_rgba(34,211,238,0.14)]">
+                {/* Top Header */}
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[rgba(245,240,230,0.1)] pb-5">
+                  <div className="space-y-2">
+                    <div className="inline-flex items-center gap-2 font-mono text-xs text-[#10B981]">
+                      <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
+                      <span>{siteConfig.availability} · {siteConfig.location}</span>
                     </div>
-
-                    <button
-                      type="button"
-                      onClick={() => scrollToProgress(0)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-[rgba(245,240,230,0.18)] text-[#CBD5E1] hover:border-[#F59E0B] hover:text-[#F59E0B] font-mono text-xs transition-colors self-start md:self-auto cursor-pointer"
-                    >
-                      <ArrowUp className="w-3.5 h-3.5" />
-                      <span>BACK TO BOOK COVER</span>
-                    </button>
+                    <h2 className="font-heading font-black text-3xl sm:text-5xl text-[#F5F0E6] tracking-tight">
+                      Let&rsquo;s Connect.
+                    </h2>
+                    <p className="font-sans text-sm text-[#CBD5E1] max-w-xl">
+                      Open to AI/ML Engineer, Full Stack AI Engineer, Software Engineer, and Full Stack Developer roles.
+                    </p>
                   </div>
 
-                  {/* Contact Grid */}
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    {/* Direct Channels */}
-                    <div className="lg:col-span-5 space-y-3">
-                      {/* Email */}
-                      <div className="p-4 rounded-xl bg-[#060913]/80 border border-[rgba(34,211,238,0.2)] space-y-2.5">
-                        <div className="flex items-center justify-between font-mono text-[11px] text-[#94A3B8]">
-                          <span>DIRECT EMAIL</span>
-                          <Mail className="w-3.5 h-3.5 text-[#22D3EE]" />
+                  <button
+                    type="button"
+                    onClick={() => scrollToProgress(0)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-[rgba(245,240,230,0.18)] text-[#CBD5E1] hover:border-[#F59E0B] hover:text-[#F59E0B] font-mono text-xs transition-colors self-start md:self-auto cursor-pointer"
+                  >
+                    <ArrowUp className="w-3.5 h-3.5" />
+                    <span>BACK TO BOOK COVER</span>
+                  </button>
+                </div>
+
+                {/* Contact Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  {/* Direct Channels */}
+                  <div className="lg:col-span-5 space-y-3">
+                    {/* Email */}
+                    <div className="p-4 rounded-xl bg-[#060913]/80 border border-[rgba(34,211,238,0.2)] space-y-2.5">
+                      <div className="flex items-center justify-between font-mono text-[11px] text-[#94A3B8]">
+                        <span>DIRECT EMAIL</span>
+                        <Mail className="w-3.5 h-3.5 text-[#22D3EE]" />
+                      </div>
+                      <a
+                        href={`mailto:${siteConfig.email}`}
+                        className="font-mono text-sm font-semibold text-[#F5F0E6] hover:text-[#22D3EE] transition-colors block break-all"
+                      >
+                        {siteConfig.email}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        className="inline-flex items-center gap-1.5 font-mono text-xs text-[#F59E0B] hover:text-[#FBBF24] cursor-pointer"
+                      >
+                        {copiedEmail ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-[#10B981]" />
+                            <span className="text-[#10B981]">Copied!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5" />
+                            <span>Copy Email</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+
+                    {/* GitHub & LinkedIn */}
+                    <div className="grid grid-cols-2 gap-3">
+                      <a
+                        href={siteConfig.socials.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-4 rounded-xl bg-[#060913]/80 border border-[rgba(245,240,230,0.12)] hover:border-[#F59E0B] transition-colors group space-y-2"
+                      >
+                        <div className="flex items-center justify-between text-[#94A3B8]">
+                          <Github className="w-4 h-4 text-[#F5F0E6]" />
+                          <ArrowUpRight className="w-3.5 h-3.5 group-hover:text-[#F59E0B]" />
                         </div>
-                        <a
-                          href={`mailto:${siteConfig.email}`}
-                          className="font-mono text-sm font-semibold text-[#F5F0E6] hover:text-[#22D3EE] transition-colors block break-all"
-                        >
-                          {siteConfig.email}
-                        </a>
+                        <div>
+                          <div className="font-heading font-bold text-sm text-[#F5F0E6]">GitHub</div>
+                          <div className="font-mono text-[11px] text-[#94A3B8] truncate">
+                            coder-Dharshu
+                          </div>
+                        </div>
+                      </a>
+
+                      <a
+                        href={siteConfig.socials.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-4 rounded-xl bg-[#060913]/80 border border-[rgba(245,240,230,0.12)] hover:border-[#22D3EE] transition-colors group space-y-2"
+                      >
+                        <div className="flex items-center justify-between text-[#94A3B8]">
+                          <Linkedin className="w-4 h-4 text-[#F5F0E6]" />
+                          <ArrowUpRight className="w-3.5 h-3.5 group-hover:text-[#22D3EE]" />
+                        </div>
+                        <div>
+                          <div className="font-heading font-bold text-sm text-[#F5F0E6]">LinkedIn</div>
+                          <div className="font-mono text-[11px] text-[#94A3B8] truncate">
+                            in/dharshang
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+
+                    {/* Quick Full Page Links */}
+                    <div className="flex flex-wrap gap-3 pt-1 font-mono text-[11px] text-[#94A3B8]">
+                      <Link href="/projects" className="hover:text-[#22D3EE]">
+                        All Projects →
+                      </Link>
+                      <Link href="/about" className="hover:text-[#22D3EE]">
+                        Full Bio →
+                      </Link>
+                      <Link href="/contact" className="hover:text-[#22D3EE]">
+                        Contact Page →
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Simple Direct Message Form */}
+                  <div className="lg:col-span-7">
+                    {isSubmitted ? (
+                      <div className="p-6 rounded-xl bg-[#060913]/80 border border-[#10B981]/40 space-y-3">
+                        <div className="flex items-center gap-2 font-mono text-xs text-[#10B981]">
+                          <Check className="w-4 h-4" />
+                          <span className="font-bold">Message sent</span>
+                        </div>
+                        <h3 className="font-heading font-bold text-lg text-[#F5F0E6]">
+                          Thanks for reaching out, {formState.name}!
+                        </h3>
+                        <p className="font-sans text-sm text-[#CBD5E1]">
+                          For immediate conversations, feel free to email{" "}
+                          <a href={`mailto:${siteConfig.email}`} className="text-[#22D3EE] underline">
+                            {siteConfig.email}
+                          </a>{" "}
+                          directly.
+                        </p>
                         <button
                           type="button"
-                          onClick={handleCopyEmail}
-                          className="inline-flex items-center gap-1.5 font-mono text-xs text-[#F59E0B] hover:text-[#FBBF24] cursor-pointer"
+                          onClick={() => {
+                            setIsSubmitted(false);
+                            setFormState({ name: "", email: "", message: "" });
+                          }}
+                          className="font-mono text-xs text-[#F59E0B] underline cursor-pointer"
                         >
-                          {copiedEmail ? (
-                            <>
-                              <Check className="w-3.5 h-3.5 text-[#10B981]" />
-                              <span className="text-[#10B981]">Copied!</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="w-3.5 h-3.5" />
-                              <span>Copy Email</span>
-                            </>
-                          )}
+                          Send another message
                         </button>
                       </div>
-
-                      {/* GitHub & LinkedIn */}
-                      <div className="grid grid-cols-2 gap-3">
-                        <a
-                          href={siteConfig.socials.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="p-4 rounded-xl bg-[#060913]/80 border border-[rgba(245,240,230,0.12)] hover:border-[#F59E0B] transition-colors group space-y-2"
-                        >
-                          <div className="flex items-center justify-between text-[#94A3B8]">
-                            <Github className="w-4 h-4 text-[#F5F0E6]" />
-                            <ArrowUpRight className="w-3.5 h-3.5 group-hover:text-[#F59E0B]" />
-                          </div>
-                          <div>
-                            <div className="font-heading font-bold text-sm text-[#F5F0E6]">GitHub</div>
-                            <div className="font-mono text-[11px] text-[#94A3B8] truncate">
-                              coder-Dharshu
-                            </div>
-                          </div>
-                        </a>
-
-                        <a
-                          href={siteConfig.socials.linkedin}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="p-4 rounded-xl bg-[#060913]/80 border border-[rgba(245,240,230,0.12)] hover:border-[#22D3EE] transition-colors group space-y-2"
-                        >
-                          <div className="flex items-center justify-between text-[#94A3B8]">
-                            <Linkedin className="w-4 h-4 text-[#F5F0E6]" />
-                            <ArrowUpRight className="w-3.5 h-3.5 group-hover:text-[#22D3EE]" />
-                          </div>
-                          <div>
-                            <div className="font-heading font-bold text-sm text-[#F5F0E6]">LinkedIn</div>
-                            <div className="font-mono text-[11px] text-[#94A3B8] truncate">
-                              in/dharshang
-                            </div>
-                          </div>
-                        </a>
-                      </div>
-
-                      {/* Quick Full Page Links */}
-                      <div className="flex flex-wrap gap-3 pt-1 font-mono text-[11px] text-[#94A3B8]">
-                        <Link href="/projects" className="hover:text-[#22D3EE]">
-                          All Projects →
-                        </Link>
-                        <Link href="/about" className="hover:text-[#22D3EE]">
-                          Full Bio →
-                        </Link>
-                        <Link href="/contact" className="hover:text-[#22D3EE]">
-                          Contact Page →
-                        </Link>
-                      </div>
-                    </div>
-
-                    {/* Simple Direct Message Form */}
-                    <div className="lg:col-span-7">
-                      {isSubmitted ? (
-                        <div className="p-6 rounded-xl bg-[#060913]/80 border border-[#10B981]/40 space-y-3">
-                          <div className="flex items-center gap-2 font-mono text-xs text-[#10B981]">
-                            <Check className="w-4 h-4" />
-                            <span className="font-bold">Message sent</span>
-                          </div>
-                          <h3 className="font-heading font-bold text-lg text-[#F5F0E6]">
-                            Thanks for reaching out, {formState.name}!
-                          </h3>
-                          <p className="font-sans text-sm text-[#CBD5E1]">
-                            For immediate conversations, feel free to email{" "}
-                            <a href={`mailto:${siteConfig.email}`} className="text-[#22D3EE] underline">
-                              {siteConfig.email}
-                            </a>{" "}
-                            directly.
-                          </p>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setIsSubmitted(false);
-                              setFormState({ name: "", email: "", message: "" });
-                            }}
-                            className="font-mono text-xs text-[#F59E0B] underline cursor-pointer"
-                          >
-                            Send another message
-                          </button>
-                        </div>
-                      ) : (
-                        <form onSubmit={handleContactSubmit} className="space-y-3.5">
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                            <input
-                              type="text"
-                              required
-                              placeholder="Your name"
-                              value={formState.name}
-                              onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                              className="w-full px-3.5 py-2.5 rounded-lg bg-[#060913]/85 border border-[rgba(245,240,230,0.16)] text-[#F5F0E6] placeholder:text-[#64748B] text-sm focus:outline-none focus:border-[#22D3EE]"
-                            />
-                            <input
-                              type="email"
-                              required
-                              placeholder="Your email"
-                              value={formState.email}
-                              onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                              className="w-full px-3.5 py-2.5 rounded-lg bg-[#060913]/85 border border-[rgba(245,240,230,0.16)] text-[#F5F0E6] placeholder:text-[#64748B] text-sm focus:outline-none focus:border-[#22D3EE]"
-                            />
-                          </div>
-                          <textarea
+                    ) : (
+                      <form onSubmit={handleContactSubmit} className="space-y-3.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                          <input
+                            type="text"
                             required
-                            rows={3}
-                            placeholder="Write a quick message..."
-                            value={formState.message}
-                            onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                            className="w-full px-3.5 py-2.5 rounded-lg bg-[#060913]/85 border border-[rgba(245,240,230,0.16)] text-[#F5F0E6] placeholder:text-[#64748B] text-sm focus:outline-none focus:border-[#22D3EE] resize-none"
+                            placeholder="Your name"
+                            value={formState.name}
+                            onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                            className="w-full px-3.5 py-2.5 rounded-lg bg-[#060913]/85 border border-[rgba(245,240,230,0.16)] text-[#F5F0E6] placeholder:text-[#64748B] text-sm focus:outline-none focus:border-[#22D3EE]"
                           />
-                          <button
-                            type="submit"
-                            disabled={isSubmitting}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#22D3EE] to-[#10B981] text-[#060913] font-mono text-xs font-bold hover:brightness-110 transition-all cursor-pointer disabled:opacity-60"
-                          >
-                            <Send className="w-3.5 h-3.5" />
-                            <span>{isSubmitting ? "SENDING..." : "SEND MESSAGE"}</span>
-                          </button>
-                        </form>
-                      )}
-                    </div>
+                          <input
+                            type="email"
+                            required
+                            placeholder="Your email"
+                            value={formState.email}
+                            onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                            className="w-full px-3.5 py-2.5 rounded-lg bg-[#060913]/85 border border-[rgba(245,240,230,0.16)] text-[#F5F0E6] placeholder:text-[#64748B] text-sm focus:outline-none focus:border-[#22D3EE]"
+                          />
+                        </div>
+                        <textarea
+                          required
+                          rows={3}
+                          placeholder="Write a quick message..."
+                          value={formState.message}
+                          onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#060913]/85 border border-[rgba(245,240,230,0.16)] text-[#F5F0E6] placeholder:text-[#64748B] text-sm focus:outline-none focus:border-[#22D3EE] resize-none"
+                        />
+                        <button
+                          type="submit"
+                          disabled={isSubmitting}
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#22D3EE] to-[#10B981] text-[#060913] font-mono text-xs font-bold hover:brightness-110 transition-all cursor-pointer disabled:opacity-60"
+                        >
+                          <Send className="w-3.5 h-3.5" />
+                          <span>{isSubmitting ? "SENDING..." : "SEND MESSAGE"}</span>
+                        </button>
+                      </form>
+                    )}
                   </div>
                 </div>
+              </div>
             </div>
           </section>
         </div>
       </div>
 
       {/* Sleek Mobile Bottom Act Switcher Bar (Thumb-Friendly Navigation) */}
-      <div className="md:hidden fixed bottom-3 inset-x-3 z-40">
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 pb-safe-nav">
         <nav
           aria-label="Mobile Act Navigation"
-          className="glass-hud rounded-full px-2 py-1.5 flex items-center justify-between gap-1 shadow-[0_10px_30px_rgba(0,0,0,0.65)]"
+          className="mx-3 mb-2 glass-hud rounded-full px-1.5 py-1.5 flex items-center justify-between gap-0.5 shadow-[0_10px_30px_rgba(0,0,0,0.65)]"
         >
           {siteConfig.navItems.map((item) => {
             const isActive = activeStage === item.actId;
             const shortLabel =
-              item.label === "EXPERTISE" ? "SKILLS" : item.label;
+              item.label === "EXPERTISE"
+                ? "SKILLS"
+                : item.label === "CONTACT"
+                  ? "HIRE"
+                  : item.label;
             return (
               <button
                 key={item.actId}
                 type="button"
                 onClick={() => scrollToProgress(item.scrollProgress)}
                 className={cn(
-                  "flex-1 py-1.5 rounded-full font-mono text-[10px] tracking-wider uppercase transition-colors cursor-pointer",
+                  "flex-1 py-2 rounded-full font-mono text-[9px] tracking-wider uppercase transition-all cursor-pointer leading-tight",
                   isActive
-                    ? "bg-[#22D3EE] text-[#060913] font-bold"
+                    ? "bg-[#22D3EE] text-[#060913] font-bold shadow-[0_0_12px_rgba(34,211,238,0.5)]"
                     : "text-[#CBD5E1] hover:text-[#F5F0E6]"
                 )}
               >

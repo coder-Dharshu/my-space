@@ -33,6 +33,7 @@ export function SpatialWorldCorridor({
   const monolithsGroupRef = useRef<THREE.Group>(null);
   const beaconGroupRef = useRef<THREE.Group>(null);
   const ringsGroupRef = useRef<THREE.Group>(null);
+  const wireframeGroupRef = useRef<THREE.Group>(null);
 
   const clusterSpecs: NeuralClusterSpec[] = useMemo(
     () => [
@@ -60,6 +61,19 @@ export function SpatialWorldCorridor({
     const monolithGeo = new THREE.BoxGeometry(1.7, 2.6, 0.12);
     const monolithFrameGeo = new THREE.BoxGeometry(1.78, 2.68, 0.06);
     const tunnelRingGeo = new THREE.TorusGeometry(4.4, 0.014, 12, 84);
+
+    // Wireframe architectural accents — icosahedra & octahedra drifting in corridor
+    const icoGeoSrc = new THREE.IcosahedronGeometry(1.0, 0);
+    const icoEdgesGeo = new THREE.EdgesGeometry(icoGeoSrc);
+    icoGeoSrc.dispose();
+
+    const octaGeoSrc = new THREE.OctahedronGeometry(0.9, 0);
+    const octaEdgesGeo = new THREE.EdgesGeometry(octaGeoSrc);
+    octaGeoSrc.dispose();
+
+    const tetraGeoSrc = new THREE.TetrahedronGeometry(0.8, 0);
+    const tetraEdgesGeo = new THREE.EdgesGeometry(tetraGeoSrc);
+    tetraGeoSrc.dispose();
 
     const obsidianSlabMat = new THREE.MeshStandardMaterial({
       color: "#091022",
@@ -94,6 +108,26 @@ export function SpatialWorldCorridor({
       color: "#F59E0B",
       transparent: true,
       opacity: 0.14,
+    });
+
+    // Wireframe line materials for architectural accents
+    const wireCyanMat = new THREE.LineBasicMaterial({
+      color: "#22D3EE",
+      transparent: true,
+      opacity: 0.52,
+      blending: THREE.AdditiveBlending,
+    });
+    const wireAmberMat = new THREE.LineBasicMaterial({
+      color: "#F59E0B",
+      transparent: true,
+      opacity: 0.46,
+      blending: THREE.AdditiveBlending,
+    });
+    const wireEmeraldMat = new THREE.LineBasicMaterial({
+      color: "#10B981",
+      transparent: true,
+      opacity: 0.42,
+      blending: THREE.AdditiveBlending,
     });
 
     // Build neural node coordinates + connecting edges for each cluster
@@ -151,12 +185,18 @@ export function SpatialWorldCorridor({
       monolithGeo,
       monolithFrameGeo,
       tunnelRingGeo,
+      icoEdgesGeo,
+      octaEdgesGeo,
+      tetraEdgesGeo,
       obsidianSlabMat,
       cyanMat,
       emeraldMat,
       amberMat,
       ringCyanMat,
       ringAmberMat,
+      wireCyanMat,
+      wireAmberMat,
+      wireEmeraldMat,
       clusters,
       beaconRing1Geo,
       beaconRing2Geo,
@@ -170,12 +210,18 @@ export function SpatialWorldCorridor({
       resources.monolithGeo.dispose();
       resources.monolithFrameGeo.dispose();
       resources.tunnelRingGeo.dispose();
+      resources.icoEdgesGeo.dispose();
+      resources.octaEdgesGeo.dispose();
+      resources.tetraEdgesGeo.dispose();
       resources.obsidianSlabMat.dispose();
       resources.cyanMat.dispose();
       resources.emeraldMat.dispose();
       resources.amberMat.dispose();
       resources.ringCyanMat.dispose();
       resources.ringAmberMat.dispose();
+      resources.wireCyanMat.dispose();
+      resources.wireAmberMat.dispose();
+      resources.wireEmeraldMat.dispose();
       resources.beaconRing1Geo.dispose();
       resources.beaconRing2Geo.dispose();
       resources.beaconRing3Geo.dispose();
@@ -217,6 +263,13 @@ export function SpatialWorldCorridor({
       });
     }
 
+    if (wireframeGroupRef.current) {
+      wireframeGroupRef.current.children.forEach((wire, idx) => {
+        wire.rotation.x += (idx % 2 === 0 ? 0.004 : -0.003) * (1 + idx * 0.1);
+        wire.rotation.y += (idx % 3 === 0 ? 0.005 : -0.004) * (1 + idx * 0.08);
+      });
+    }
+
     if (beaconGroupRef.current) {
       const [r1, r2, r3] = beaconGroupRef.current.children;
       if (r1) r1.rotation.z = t * 0.12;
@@ -253,6 +306,45 @@ export function SpatialWorldCorridor({
             material={i % 2 === 0 ? resources.ringCyanMat : resources.ringAmberMat}
           />
         ))}
+      </group>
+
+      {/* Wireframe Geometric Accents — floating icosahedra/octahedra drifting in corridor depth */}
+      <group ref={wireframeGroupRef}>
+        <lineSegments
+          geometry={resources.icoEdgesGeo}
+          material={resources.wireCyanMat}
+          position={[2.8, 1.4, -11.5]}
+          rotation={[0.4, 0.6, 0.2]}
+          scale={1.6}
+        />
+        <lineSegments
+          geometry={resources.octaEdgesGeo}
+          material={resources.wireAmberMat}
+          position={[-3.2, -0.8, -17.5]}
+          rotation={[-0.3, 1.1, 0.4]}
+          scale={1.8}
+        />
+        <lineSegments
+          geometry={resources.icoEdgesGeo}
+          material={resources.wireEmeraldMat}
+          position={[3.0, 0.6, -22.5]}
+          rotation={[0.8, 0.3, -0.5]}
+          scale={1.5}
+        />
+        <lineSegments
+          geometry={resources.tetraEdgesGeo}
+          material={resources.wireCyanMat}
+          position={[-2.6, 1.2, -28.0]}
+          rotation={[1.2, 0.8, 0.3]}
+          scale={2.0}
+        />
+        <lineSegments
+          geometry={resources.octaEdgesGeo}
+          material={resources.wireAmberMat}
+          position={[2.4, -1.0, -34.0]}
+          rotation={[-0.6, 1.4, -0.4]}
+          scale={1.6}
+        />
       </group>
 
       {/* Neural / Vector Node Constellations */}

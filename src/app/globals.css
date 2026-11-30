@@ -111,3 +111,26 @@ h1, h2, h3, h4, h5, h6 {
 .font-tech {
   font-family: var(--font-mono);
 }
+
+/* Hide scrollbar while keeping scroll behavior */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe-area padding for mobile bottom bar (iPhone notch) */
+.pb-safe-nav {
+  padding-bottom: max(12px, env(safe-area-inset-bottom, 12px));
+}
+
+/* Mobile: prevent body scroll during 3D experience interference */
+@media (max-width: 767px) {
+  .glass-monolith {
+    /* slightly less blur on mobile for performance */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}

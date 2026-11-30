@@ -297,18 +297,20 @@ export function LivingBook({
     if (bookPoseRef.current) {
       const closedX = isMobile ? 0 : 1.54;
       const openX = HALF_W; // Aligns spine (-HALF_W) cleanly at x = 0
-      const closedY = isPortrait ? 1.38 : isMobile ? 0.65 : 0.0;
-      const openY = isPortrait ? 0.25 : -0.02;
+      // Portrait: float book in upper viewport center; card lives in bottom 42vh
+      const closedY = isPortrait ? 0.55 : isMobile ? 0.42 : 0.0;
+      const openY = isPortrait ? 0.18 : -0.02;
 
       bookPoseRef.current.position.x = THREE.MathUtils.lerp(closedX, openX, openT);
       bookPoseRef.current.position.y = THREE.MathUtils.lerp(closedY, openY, openT);
 
-      bookPoseRef.current.rotation.y = THREE.MathUtils.lerp(-0.40, 0.0, openT);
-      bookPoseRef.current.rotation.x = THREE.MathUtils.lerp(0.10, 0.04, openT);
-      bookPoseRef.current.rotation.z = THREE.MathUtils.lerp(-0.045, 0.0, openT);
+      bookPoseRef.current.rotation.y = THREE.MathUtils.lerp(-0.38, 0.0, openT);
+      bookPoseRef.current.rotation.x = THREE.MathUtils.lerp(0.08, 0.04, openT);
+      bookPoseRef.current.rotation.z = THREE.MathUtils.lerp(-0.04, 0.0, openT);
 
-      const baseScale = isPortrait ? 0.62 : isMobile ? 0.68 : 0.96;
-      const openScale = isPortrait ? 0.56 : isMobile ? 0.64 : 1.02;
+      // Portrait: slightly smaller to fit clearly in upper ~55vh above identity card
+      const baseScale = isPortrait ? 0.52 : isMobile ? 0.68 : 0.96;
+      const openScale = isPortrait ? 0.52 : isMobile ? 0.64 : 1.02;
       const s = THREE.MathUtils.lerp(baseScale, openScale, openT) * (1 + diveT * 0.35);
       bookPoseRef.current.scale.setScalar(s);
     }
