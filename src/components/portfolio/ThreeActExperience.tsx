@@ -91,6 +91,17 @@ export function ThreeActExperience() {
     }
   }, []);
 
+  const handleCardWheel = useCallback((e: React.WheelEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    const canScrollInternally = el.scrollHeight > el.clientHeight + 2;
+    const atTop = el.scrollTop <= 1;
+    const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
+
+    if (!canScrollInternally || (e.deltaY > 0 && atBottom) || (e.deltaY < 0 && atTop)) {
+      window.scrollBy(0, e.deltaY);
+    }
+  }, []);
+
   const [activeStage, setActiveStage] = useState<ActStage>("home");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -306,6 +317,7 @@ export function ThreeActExperience() {
               <div
                 onTouchStart={handleCardTouchStart}
                 onTouchMove={handleCardTouchMove}
+              onWheel={handleCardWheel}
                 className="lg:col-span-6 pointer-events-auto space-y-2 sm:space-y-4 glass-monolith rounded-xl p-3.5 sm:p-8 max-h-[40vh] md:max-h-[48vh] lg:max-h-[calc(100vh-6.5rem)] overflow-y-auto lg:overflow-visible touch-pan-y overscroll-y-none"
               >
                 {/* Status & Location Pill */}
@@ -415,6 +427,7 @@ export function ThreeActExperience() {
             <div
               onTouchStart={handleCardTouchStart}
               onTouchMove={handleCardTouchMove}
+              onWheel={handleCardWheel}
               className="w-full max-w-[1160px] mx-auto max-h-full lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y overscroll-y-none rounded-xl"
             >
               {/* Open Ivory Two-Page Spread Overlay */}
@@ -659,6 +672,7 @@ export function ThreeActExperience() {
             <div
               onTouchStart={handleCardTouchStart}
               onTouchMove={handleCardTouchMove}
+              onWheel={handleCardWheel}
               className="w-full space-y-5 sm:space-y-6 max-h-full lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y overscroll-y-none pt-1"
             >
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[rgba(34,211,238,0.2)] pb-4">
@@ -757,6 +771,7 @@ export function ThreeActExperience() {
             <div
               onTouchStart={handleCardTouchStart}
               onTouchMove={handleCardTouchMove}
+              onWheel={handleCardWheel}
               className="w-full space-y-5 sm:space-y-6 max-h-full lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y overscroll-y-none pt-1"
             >
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[rgba(34,211,238,0.2)] pb-4">
@@ -913,6 +928,7 @@ export function ThreeActExperience() {
             <div
               onTouchStart={handleCardTouchStart}
               onTouchMove={handleCardTouchMove}
+              onWheel={handleCardWheel}
               className="w-full max-w-[1060px] mx-auto max-h-full lg:max-h-none overflow-y-auto lg:overflow-visible touch-pan-y overscroll-y-none pt-1"
             >
               <div className="glass-monolith rounded-2xl p-6 sm:p-10 space-y-6 border border-[#22D3EE]/30 shadow-[0_0_60px_rgba(34,211,238,0.14)]">
